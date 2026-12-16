@@ -31,6 +31,12 @@
   #quest small{display:block;color:#ffc45a;font-size:12px;letter-spacing:.05em}
   #quest b{display:block;font-size:19px;margin:2px 0}
   #quest p{margin:0;color:var(--gmu);font-size:14px;line-height:1.5}
+  /* 右上：路線小地圖（側面圖，和開場的示意圖一樣） */
+  #map{position:fixed;right:16px;top:60px;width:min(340px,calc(100vw - 32px));box-sizing:border-box;background:#fbf8f0ee;border-radius:12px;padding:8px 10px 6px;z-index:4;box-shadow:0 2px 12px #0004}
+  #map .mh{display:flex;justify-content:space-between;font-size:13px;color:#4a4740}
+  #map .mh b{color:var(--blue)}
+  #map svg{display:block;width:100%;height:auto}
+  @media (max-width:1100px){#map{width:230px}}
   /* 主選單 */
   #menu{position:fixed;inset:52px 0 0 0;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
   #menu .box{background:var(--card);border-radius:16px;box-shadow:0 4px 20px #0003;padding:28px;width:min(560px,100%);box-sizing:border-box}
@@ -99,7 +105,7 @@
   #scopeTip:empty{display:none}
   #scopeTip{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);color:#ffffffb0;font-size:13px;white-space:nowrap;background:#0006;border-radius:6px;padding:2px 8px}
   /* 記錄表 */
-  #book{position:fixed;right:16px;top:60px;background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0002;padding:10px 12px;font-size:14px;z-index:3;max-width:calc(100vw - 32px);box-sizing:border-box}
+  #book{position:fixed;right:16px;top:60px;background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0002;padding:10px 12px;font-size:14px;z-index:5;max-width:calc(100vw - 32px);box-sizing:border-box}
   #book .bh{display:flex;align-items:center;gap:8px;font-weight:600}
   #book .bh button{padding:2px 10px!important;font-size:13px}
   #book table{border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
@@ -141,6 +147,7 @@
     <p class="foot">有 VR 頭盔？用頭盔的瀏覽器開這個網址，按右上角「進入 VR」。</p>
   </div></div>
   <div id="quest" class="hide"></div>
+  <div id="map" class="hide"></div>
   <div id="card" class="hide"></div>
   <div id="tel" class="hide"><div id="telRing"></div><div id="compass" class="hide"><b id="cmpM">C</b></div><div id="scopeTip"></div></div>
   <div id="book" class="hide"></div>
@@ -205,11 +212,12 @@ const practiceOnly = [];      // 練習模式才顯示的 3D 物件
 // 場地座標：y = 高程 − 30（C 樁頂在 y = 0）
 const NAMES = ['C', 'TP1', 'D', 'TP2'];
 const HC = 30.000;
-const PT = [{ x: 0, z: 0 }, { x: 40, z: -4 }, { x: 80, z: 0 }, { x: 40, z: 4 }];   // TP1、TP2 分開放（規定不能放同一位置）
+// 距離縮短成每段 8 m（全長 32 m），站在一處就看得到整條路線；場地放在明顯的斜坡上，量測有高低感
+const PT = [{ x: 0, z: 0 }, { x: 16, z: -2.5 }, { x: 32, z: 0 }, { x: 16, z: 2.5 }];   // TP1、TP2 分開放（規定不能放同一位置）
 const ST_DEF = [
-  { name: 'L1', x: 20, z: -3.5, pts: [0, 1] }, { name: 'L2', x: 60, z: -3.5, pts: [1, 2] },
-  { name: 'L3', x: 60, z: 3.5, pts: [2, 3] }, { name: 'L4', x: 20, z: 3.5, pts: [3, 0] }];
-const GX = [-200, 0, 20, 40, 60, 80, 300];
+  { name: 'L1', x: 8, z: -2, pts: [0, 1] }, { name: 'L2', x: 24, z: -2, pts: [1, 2] },
+  { name: 'L3', x: 24, z: 2, pts: [2, 3] }, { name: 'L4', x: 8, z: 2, pts: [3, 0] }];
+const GX = [-200, -40, 0, 8, 16, 24, 32, 70, 300];
 let D;
 function interpG(g, x) {
   if (x <= GX[0]) return g[0];
@@ -222,13 +230,13 @@ function genData(official) {
   for (;;) {
     let g, tops, HI, off = [0, 1, 2, 3].map(() => [0, 0, 0, 0]);
     if (official) {
-      g = [-0.02, -0.02, 0.45, 0.27, 0.50, 0.78, 0.78];
+      g = [-4, -1.3, -0.02, 0.45, 0.27, 0.50, 0.78, 2.6, 7];
       tops = [0, 0.300, 0.800, 0.306];
       HI = [2.000, 1.900, 2.020, 1.826];
       off[3][0] = -0.006;                       // L4 讀 C 時的觀測誤差 → 閉合差 W = 6 mm（同範例）
     } else {
       const g40 = rnd(-0.5, 0.5), g80 = g40 + rnd(-0.5, 0.5);
-      g = [-0.02, -0.02, (g40 - 0.02) / 2 + rnd(-0.15, 0.15), g40, (g40 + g80) / 2 + rnd(-0.15, 0.15), g80, g80];
+      g = [-4, -1.3, -0.02, (g40 - 0.02) / 2 + rnd(-0.15, 0.15), g40, (g40 + g80) / 2 + rnd(-0.15, 0.15), g80, g80 + 1.8, g80 + 6];
       tops = [0, g40 + 0.03, g80 + 0.02, g40 + 0.03 + rnd(-0.01, 0.01)];
       HI = ST_DEF.map(s => interpG(g, s.x) + rnd(1.35, 1.55));
       off = off.map(row => row.map(() => Math.round(rnd(-3, 3)) / 2000));
@@ -260,23 +268,26 @@ function buildGround() {
   }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
   groundMesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
-  const pg = new THREE.PlaneGeometry(110, 14, 55, 1); pg.rotateX(-Math.PI / 2); pg.translate(40, 0, 0);   // 碎石場地（測線範圍）
+  const pg = new THREE.PlaneGeometry(48, 10, 48, 1); pg.rotateX(-Math.PI / 2); pg.translate(16, 0, 0);   // 碎石場地（測線範圍）
   const pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) pp.setY(i, groundAt(pp.getX(i)) + 0.004);
   pg.computeVertexNormals();
   pathMesh = new THREE.Mesh(pg, new THREE.MeshLambertMaterial({ color: 0xb9a57a }));
   world.add(groundMesh, pathMesh);
+  for (const o of props) o.position.y = groundAt(o.position.x) + o.userData.dy;   // 樹和房子貼著斜坡
 }
+const props = [];
 buildGround();
 {
   const trunkM = new THREE.MeshLambertMaterial({ color: 0x6b4a2b }), leafM = new THREE.MeshLambertMaterial({ color: 0x3d6b2f });
+  const prop = (m, x, dy, z) => { m.userData.dy = dy; world.add(at(m, x, groundAt(x) + dy, z)); props.push(m); };
   for (let i = 0; i < 40; i++) {
-    const x = rnd(-80, 200), z = (Math.random() < 0.5 ? -1 : 1) * rnd(12, 90), h = rnd(4, 9);
-    world.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, h * 0.4, 6), trunkM), x, h * 0.2, z));
-    world.add(at(new THREE.Mesh(new THREE.ConeGeometry(h * 0.28, h * 0.7, 8), leafM), x, h * 0.62, z));
+    const x = rnd(-60, 110), z = (Math.random() < 0.5 ? -1 : 1) * rnd(9, 70), h = rnd(4, 9);
+    prop(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, h * 0.4, 6), trunkM), x, h * 0.2, z);
+    prop(new THREE.Mesh(new THREE.ConeGeometry(h * 0.28, h * 0.7, 8), leafM), x, h * 0.62, z);
   }
   const bM = new THREE.MeshLambertMaterial({ color: 0xd9d2c3 });
-  for (const [x, z, w, h] of [[-40, -70, 18, 8], [150, -80, 24, 11], [60, 110, 30, 7]])
-    world.add(at(new THREE.Mesh(new THREE.BoxGeometry(w, h, 10), bM), x, h / 2, z));
+  for (const [x, z, w, h] of [[-30, -50, 18, 8], [80, -60, 24, 11], [30, 80, 30, 7]])
+    prop(new THREE.Mesh(new THREE.BoxGeometry(w, h, 10), bM), x, h / 2 - 1, z);
 }
 
 // ═════════════ 文字標籤（3D 浮動） ═════════════
@@ -1720,7 +1731,7 @@ const keys = {};
 addEventListener('keydown', e => { keys[e.code] = true; keys.shift = e.shiftKey; if (e.code.startsWith('Arrow')) e.preventDefault(); });
 addEventListener('keyup', e => { keys[e.code] = false; keys.shift = e.shiftKey; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
-const inBounds = (x, z) => x > -60 && x < 180 && Math.abs(z) < 60;
+const inBounds = (x, z) => x > -40 && x < 80 && Math.abs(z) < 40;
 const hv = new V3(), hv2 = new V3(), hd = new V3();
 function headWorld(v) { rig.updateMatrixWorld(true); return v.setFromMatrixPosition(camera.matrixWorld); }
 function headYaw() { rig.updateMatrixWorld(true); camera.getWorldDirection(hd); return Math.atan2(-hd.x, -hd.z); }
@@ -2105,6 +2116,38 @@ function renderTelWeb() {
   renderer.autoClear = false; renderer.clearDepth(); renderer.render(telScene, telOrtho); renderer.autoClear = true;
   renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
 }
+// 路線小地圖：側面圖（高度放大 4 倍），標出目前的站、要讀的尺、視線和你的位置
+function mapHTML() {
+  const X = x => 18 + (x + 3) / 38 * 264, Y = e => 104 - e * 24, si = S.si, back = si >= 2;
+  const st = MODE === 'practice' ? steps[gi] : null;
+  let act = st && st.pt !== undefined && st.si === si ? st.pt : -1;
+  if (MODE === 'exam') { const r = READS.find(q => q.key === cell); if (r && r.si === si) act = r.pt; }
+  let g = '';
+  for (let x = -3; x <= 35; x += 1) g += `${X(x).toFixed(1)},${Y(groundAt(x)).toFixed(1)} `;
+  let s = `<polygon points="${X(-3)},122 ${g}${X(35)},122" fill="#e2d6b4" stroke="#b8a46a"/>`;
+  const legs = back ? [2, 3] : [0, 1];
+  for (const k of legs) {                     // 視線（只畫目前這一站的）
+    if (k !== si) continue;
+    const t = D.st[k], hy = Y(t.gy + t.ih);
+    for (const p of t.pts) { const on = p === act; s += `<line x1="${X(t.x)}" y1="${hy}" x2="${X(PT[p].x)}" y2="${hy}" stroke="#c0281e" stroke-width="${on ? 2.2 : 1.2}" stroke-dasharray="${on ? '' : '4 3'}" opacity="${on ? 1 : .6}"/>`;
+      const lx = X(PT[p].x) + (X(t.x) > X(PT[p].x) ? 6 : -6);
+      s += `<text x="${lx}" y="${hy - 4}" font-size="11" text-anchor="${X(t.x) > X(PT[p].x) ? 'start' : 'end'}" fill="#1f5fa8" font-weight="${on ? 700 : 400}">${readOf(k, p).col === 'bs' ? '先讀' : '後讀'}</text>`; }
+  }
+  for (const p of back ? [0, 3, 2] : [0, 1, 2]) {          // 尺
+    const x = X(PT[p].x), b = Y(D.tops[p]), on = p === act;
+    s += `<rect x="${x - 2.5}" y="${Y(D.tops[p] + 2.6)}" width="5" height="${b - Y(D.tops[p] + 2.6)}" fill="${on ? '#ff8a1c' : '#efe2a8'}" stroke="${on ? '#c25e00' : '#a8945a'}"/>`;
+    if (on) s += `<path d="M${x - 5} ${Y(D.tops[p] + 2.6) - 9} h10 l-5 6z" fill="#ff8a1c"/>`;
+    s += `<text x="${x}" y="117" font-size="11" text-anchor="middle" fill="#2b2a27" font-weight="${on ? 700 : 400}">${PN[p]}</text>`;
+  }
+  for (const k of legs) {                     // 腳架
+    const t = D.st[k], x = X(t.x), gy = Y(t.gy), hy = Y(t.gy + t.ih), on = k === si, c = on ? '#1f5fa8' : '#a39e92';
+    s += `<path d="M${x} ${hy + 3} L${x - 6} ${gy} M${x} ${hy + 3} L${x + 6} ${gy}" stroke="${c}" stroke-width="1.6" fill="none"/><rect x="${x - 6}" y="${hy - 3}" width="12" height="6" rx="1.5" fill="${c}"/>`;
+    s += `<text x="${x}" y="117" font-size="11" text-anchor="middle" fill="${c}" font-weight="${on ? 700 : 400}">第${k + 1}站</text>`;
+  }
+  const rx = rig.position.x, px = X(THREE.MathUtils.clamp(rx, -3, 35)), py = Y(groundAt(THREE.MathUtils.clamp(rx, -3, 35)));
+  s += `<circle cx="${px}" cy="${py - 5}" r="5" fill="#2f7d32" stroke="#fff" stroke-width="1.5"/><text x="${px}" y="${py - 13}" font-size="10" text-anchor="middle" fill="#2f7d32" font-weight="700">${rx < -3 ? '◀ ' : ''}你${rx > 35 ? ' ▶' : ''}</text>`;
+  return `<div class="mh"><b>路線圖</b><span>${stN(si)}・${back ? '回程 D → C' : '去程 C → D'}</span></div><svg viewBox="0 0 300 122">${s}</svg>`;
+}
 function scopeAvail() {
   if (!webOn()) return false;
   if (MODE === 'practice') { const st = steps[gi]; return !!st && (st.kind === 'aim' || st.kind === 'focus' || st.kind === 'read'); }
@@ -2117,6 +2160,8 @@ function webTick() {
   const bookOk = (!!st && !(st.kind === 'info' && !st.table)) || (exam && view === 'book');
   show($('tBook'), bookOk); show($('book'), bookOk && bookPref[phaseOf()]);
   if (!st && !exam) show($('quest'), false);
+  const mapOn = (!!st && st.kind !== 'info' && phaseOf() === 'field') || (exam && phase === 'field' && view === 'book');
+  show($('map'), mapOn); if (mapOn) setHTML($('map'), mapHTML());
   const curGi = exam ? -2 - S.si : gi; if (curGi !== peekGi) { peekGi = curGi; if (peek) { peek = false; cardSig = ''; } }
   scopeNow = scopeAvail() && !peek;
   show($('tel'), scopeNow); show($('compass'), scopeNow && !!st && st.kind === 'aim');
