@@ -132,6 +132,9 @@
   #book td.ed:hover{background:#eef3fa}
   #book td.hl{background:#ffe28a;outline:2px solid #c99a00}
   #book .cap{margin-top:8px;color:var(--blue);font-weight:600}
+  #book{max-height:calc(100vh - 76px);overflow-y:auto}
+  #book svg.prof{display:block;width:240px;height:auto;margin-top:4px;background:#f6f1e3;border-radius:6px}
+  #book .pnote{font-size:12px;color:#2f7d32;font-weight:600;margin:2px 0 0;width:240px}
   /* 其他 */
   #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#2f7d32;color:#fff;border-radius:12px;padding:10px 18px;font-size:16px;box-shadow:0 4px 14px #0003;z-index:6;max-width:calc(100vw - 32px);text-align:center}
   #toast b{color:#fff3b0}
@@ -2112,7 +2115,7 @@ function bookHTML(open) {
   const head = `<div class="bh">記錄表 <span style="font-weight:400;color:#6b6860">讀數 ${n}/8</span><span style="flex:1"></span>${B('收起' + K('Tab'), toggleBook)}</div>`;
   if (!open) return '';
   const td = k => k ? `<td class="${hl === k ? 'hl' : ''}${ed(k) ? ' ed' : ''}"${ed(k) ? ` data-cell="${k}"` : ''}>${disp[k] ?? ''}</td>` : '<td class="x"></td>';
-  const tbl = (title, rows, sb, sf, h) => `<div><div class="cap">${title}</div><table><tr><th>點</th><th>先讀<small>後視</small></th><th>後讀<small>前視</small></th></tr>`
+  const tbl = (title, rows, sb, sf, h) => `<div><div class="cap">${title}</div>${hOn() ? profSVG(h === 'hDC' ? 1 : 0) : ''}<table><tr><th>點</th><th>先讀<small>後視</small></th><th>後讀<small>前視</small></th></tr>`
     + rows.map(([nm, t, b, f]) => `<tr><td class="name">${nm}${t ? `<small>${t}</small>` : ''}</td>${td(b)}${td(f)}</tr>`).join('')
     + `<tr><td class="name">合計<small>Σ</small></td>${td(sb)}${td(sf)}</tr><tr><td class="name">高低差<small>${h}</small></td><td class="x"></td>${td(h)}</tr></table></div>`;
   return head + `<div style="display:flex;gap:14px;flex-wrap:wrap">`
@@ -2143,6 +2146,44 @@ function renderTelWeb() {
   renderer.autoClear = false; renderer.clearDepth(); renderer.render(telScene, telOrtho); renderer.autoClear = true;
   renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
 }
+// 把讀數換成實際高度：C 已知 30.000；視線高 = 點的高度 + 後視（先讀）；下一點的高度 = 視線高 − 前視（後讀）
+// 回程從去程量出來的 D 出發，一路算回 C；算回來的 C 和 30.000 的差就是閉合差
+function measH() {
+  const v = k => (isFinite(vals[k]) ? vals[k] : NaN), HI = [], P = {};
+  HI[0] = HC + v('bC'); P.TP1 = HI[0] - v('fT1'); HI[1] = P.TP1 + v('bT1'); P.D = HI[1] - v('fD');
+  HI[2] = P.D + v('bD'); P.TP2 = HI[2] - v('fT2'); HI[3] = P.TP2 + v('bT2'); P.C1 = HI[3] - v('fC');
+  const pt = (p, back) => [back ? P.C1 : HC, P.TP1, P.D, P.TP2][p];
+  return { HI, pt };
+}
+const hOn = () => MODE === 'practice';           // 實戰模式不顯示（等於幫忙算答案）
+// 記錄表上方的高度圖：每條路線畫在它的表格正上方，讀數直接對到尺上、算出每一點的高度
+function profSVG(ri) {
+  const seq = ri ? [2, 3, 0] : [0, 1, 2], sts = ri ? [2, 3] : [0, 1], m = measH();
+  const geoHI = sts.map(si => D.st[si].gy + D.st[si].ih), tops = seq.map(i => D.tops[i]);
+  const lo = Math.min(...tops) - 0.1, hi = Math.max(...geoHI) + 0.1;
+  const Y = e => 92 - (e - lo) / (hi - lo) * 66, PX = [22, 120, 218];
+  const NM = ['C', 'TP1', 'D', 'TP2'];
+  let s = `<polygon points="0,${Y(tops[0])} ${PX.map((x, j) => `${x},${Y(tops[j])}`).join(' ')} 240,${Y(tops[2])} 240,98 0,98" fill="#e2d6b4"/>`;
+  sts.forEach((si, j) => {
+    const sy = Y(geoHI[j]), x0 = PX[j], x1 = PX[j + 1], mx = (x0 + x1) / 2;
+    const bk = READS.find(q => q.si === si && q.col === 'bs'), fk = READS.find(q => q.si === si && q.col === 'fs');
+    s += `<line x1="${x0}" y1="${sy}" x2="${x1}" y2="${sy}" stroke="#c0281e" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    s += `<path d="M${mx} ${sy + 2} L${mx - 5} ${(Y(tops[j]) + Y(tops[j + 1])) / 2} M${mx} ${sy + 2} L${mx + 5} ${(Y(tops[j]) + Y(tops[j + 1])) / 2}" stroke="#8a857a" stroke-width="1.2"/>`;
+    if (isFinite(m.HI[si])) s += `<text x="${mx}" y="${sy - 4}" font-size="10" text-anchor="middle" fill="#c0281e">視線高 ${f3(m.HI[si])}</text>`;
+    // 讀數＝尺上從點到視線的長度：先讀往上加（藍），後讀往下減（紅）
+    if (isFinite(vals[bk.key])) s += `<line x1="${x0 + 5}" y1="${Y(tops[j])}" x2="${x0 + 5}" y2="${sy}" stroke="#1f5fa8" stroke-width="1.6"/><text x="${x0 + 8}" y="${(Y(tops[j]) + sy) / 2 + 4}" font-size="10" fill="#1f5fa8">+${f3(vals[bk.key])}</text>`;
+    if (isFinite(vals[fk.key])) s += `<line x1="${x1 - 5}" y1="${sy}" x2="${x1 - 5}" y2="${Y(tops[j + 1])}" stroke="#c0281e" stroke-width="1.6"/><text x="${x1 - 8}" y="${(Y(tops[j + 1]) + sy) / 2 + 4}" font-size="10" text-anchor="end" fill="#c0281e">−${f3(vals[fk.key])}</text>`;
+  });
+  seq.forEach((p, j) => {
+    const x = PX[j], h = m.pt(p, ri === 1 && j === 2);
+    s += `<rect x="${x - 2}" y="${Y(tops[j]) - 22}" width="4" height="22" fill="#efe2a8" stroke="#a8945a" stroke-width=".8"/>`;
+    s += `<text x="${[3, x, 237][j]}" y="111" font-size="11" text-anchor="${['start', 'middle', 'end'][j]}" fill="#2b2a27"><tspan font-weight="700">${NM[p]}</tspan> ${isFinite(h) ? f3(h) : '?'}</text>`;
+  });
+  let note = '';
+  if (ri === 0 && isFinite(m.pt(2))) { const d = m.pt(2) - HC; note = `D 比 C ${d >= 0 ? '高' : '低'} ${Math.abs(d).toFixed(3)} m`; }
+  if (ri === 1 && isFinite(m.pt(0, true))) { const w = Math.round((m.pt(0, true) - HC) * 1000); note = `算回 C = ${f3(m.pt(0, true))}，${w ? `和 30.000 差 ${w > 0 ? '+' : '−'}${Math.abs(w)} mm（閉合差）` : '剛好回到 30.000'}`; }
+  return `<svg class="prof" viewBox="0 0 240 116">${s}</svg><div class="pnote">${note || '&nbsp;'}</div>`;
+}
 // 路線小地圖：側面圖（高度放大 4 倍），標出目前的站、要讀的尺、視線和你的位置
 function mapHTML() {
   const X = x => 18 + (x + 3) / 38 * 264, Y = e => 104 - e * 24, si = S.si, back = si >= 2;
@@ -2164,12 +2205,15 @@ function mapHTML() {
     const x = X(PT[p].x), b = Y(D.tops[p]), on = p === act;
     s += `<rect x="${x - 2.5}" y="${Y(D.tops[p] + 2.6)}" width="5" height="${b - Y(D.tops[p] + 2.6)}" fill="${on ? '#ff8a1c' : '#efe2a8'}" stroke="${on ? '#c25e00' : '#a8945a'}"/>`;
     if (on) s += `<path d="M${x - 5} ${Y(D.tops[p] + 2.6) - 9} h10 l-5 6z" fill="#ff8a1c"/>`;
+    else if (hOn()) { const h = measH().pt(p, back && p === 0); if (isFinite(h)) s += `<text x="${x}" y="${Y(D.tops[p] + 2.6) - 3}" font-size="10" text-anchor="middle" fill="#2b2a27" font-weight="700">${f3(h)}</text>`; }
     s += `<text x="${x}" y="117" font-size="11" text-anchor="middle" fill="#2b2a27" font-weight="${on ? 700 : 400}">${PN[p]}</text>`;
   }
   for (const k of legs) {                     // 腳架
     const t = D.st[k], x = X(t.x), gy = Y(t.gy), hy = Y(t.gy + t.ih), on = k === si, c = on ? '#1f5fa8' : '#a39e92';
     s += `<path d="M${x} ${hy + 3} L${x - 6} ${gy} M${x} ${hy + 3} L${x + 6} ${gy}" stroke="${c}" stroke-width="1.6" fill="none"/><rect x="${x - 6}" y="${hy - 3}" width="12" height="6" rx="1.5" fill="${c}"/>`;
     s += `<text x="${x}" y="117" font-size="11" text-anchor="middle" fill="${c}" font-weight="${on ? 700 : 400}">第${k + 1}站</text>`;
+    const hi = hOn() ? measH().HI[k] : NaN;
+    if (isFinite(hi)) s += `<text x="${x}" y="${hy - 6}" font-size="9.5" text-anchor="middle" fill="#c0281e">視線 ${f3(hi)}</text>`;
   }
   const rx = rig.position.x, px = X(THREE.MathUtils.clamp(rx, -3, 35)), py = Y(groundAt(THREE.MathUtils.clamp(rx, -3, 35)));
   s += `<circle cx="${px}" cy="${py - 5}" r="5" fill="#2f7d32" stroke="#fff" stroke-width="1.5"/><text x="${px}" y="${py - 13}" font-size="10" text-anchor="middle" fill="#2f7d32" font-weight="700">${rx < -3 ? '◀ ' : ''}你${rx > 35 ? ' ▶' : ''}</text>`;
