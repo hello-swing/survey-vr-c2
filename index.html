@@ -14,26 +14,26 @@
   .hide{display:none!important}
   /* 遊戲式 HUD：上方一排透明小按鈕、左上任務、正中瞄準鏡、下方操作列、右上記錄表 */
   :root{--glass:#141a23d9;--gtx:#f3f1ea;--gmu:#b9b5ab}
-  .k{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:11px;line-height:16px;opacity:.65;font-weight:400;vertical-align:1px}
-  #top{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;z-index:5;pointer-events:none}
+  .k{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid currentColor;border-radius:4px;font-size:13px;line-height:16px;opacity:.65;font-weight:400;vertical-align:1px}
+  #top{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:16px;z-index:5;pointer-events:none}
   #top>*{pointer-events:auto}
   #top .sp{flex:1}
-  #top button{padding:6px 12px!important;font-size:14px;background:var(--glass)!important;color:var(--gtx)!important;border:1px solid #ffffff22!important;backdrop-filter:blur(4px)}
+  #top button{padding:6px 12px!important;font-size:16px;background:var(--glass)!important;color:var(--gtx)!important;border:1px solid #ffffff22!important;backdrop-filter:blur(4px)}
   #prog{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:center;background:var(--glass);border-radius:999px;padding:4px;backdrop-filter:blur(4px)}
   #prog:empty{display:none}
-  #prog span{padding:3px 10px;border-radius:999px;color:#8f8b82;white-space:nowrap;font-size:13px}
+  #prog span{padding:3px 10px;border-radius:999px;color:#8f8b82;white-space:nowrap;font-size:15px}
   #prog span.done{color:#7fd48a}
   #prog span.on{background:var(--blue);color:#fff}
   #xr{background:var(--blue)!important;border-color:var(--blue)!important}
   #xr:disabled{background:#5d636b!important;cursor:default}
   /* 左上：目前任務 */
   #quest{position:fixed;left:16px;top:60px;width:min(360px,calc(100vw - 32px));box-sizing:border-box;background:var(--glass);color:var(--gtx);border-radius:12px;padding:10px 14px 12px;z-index:4;border-left:4px solid #ffb02e;backdrop-filter:blur(4px)}
-  #quest small{display:block;color:#ffc45a;font-size:12px;letter-spacing:.05em}
-  #quest b{display:block;font-size:19px;margin:2px 0}
-  #quest p{margin:0;color:var(--gmu);font-size:14px;line-height:1.5}
+  #quest small{display:block;color:#ffc45a;font-size:14px;letter-spacing:.05em}
+  #quest b{display:block;font-size:20px;margin:2px 0}
+  #quest p{margin:0;color:var(--gmu);font-size:16px;line-height:1.5}
   /* 右上：路線小地圖（側面圖，和開場的示意圖一樣） */
   #map{position:fixed;right:16px;top:60px;width:min(340px,calc(100vw - 32px));box-sizing:border-box;background:#fbf8f0ee;border-radius:12px;padding:8px 10px 6px;z-index:4;box-shadow:0 2px 12px #0004}
-  #map .mh{display:flex;justify-content:space-between;font-size:13px;color:#4a4740}
+  #map .mh{display:flex;justify-content:space-between;font-size:15px;color:#4a4740}
   #map .mh b{color:var(--blue)}
   #map svg{display:block;width:100%;height:auto}
   @media (max-width:1100px){#map{width:230px}}
@@ -41,48 +41,48 @@
   #menu{position:fixed;inset:52px 0 0 0;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
   #menu .box{background:var(--card);border-radius:16px;box-shadow:0 4px 20px #0003;padding:28px;width:min(560px,100%);box-sizing:border-box}
   #menu h1{margin:0 0 4px;font-size:26px}
-  #menu .lead{margin:0 0 20px;color:var(--muted);font-size:16px}
+  #menu .lead{margin:0 0 20px;color:var(--muted);font-size:18px}
   #menu button.mode{display:block;width:100%;text-align:left;padding:16px 18px;margin:0 0 12px;border-width:2px}
-  #menu .mode b{display:block;font-size:20px;margin-bottom:2px}
-  #menu .mode small{color:var(--muted);font-size:15px}
+  #menu .mode b{display:block;font-size:21px;margin-bottom:2px}
+  #menu .mode small{color:var(--muted);font-size:17px}
   #menu .m1{border-color:var(--blue)!important;background:#eef3fa!important}
   #menu .m1 b{color:var(--blue)}
   #menu .m2 b{color:var(--green)}
-  #menu .foot{color:var(--muted);font-size:13px;margin:8px 0 0}
+  #menu .foot{color:var(--muted);font-size:15px;margin:8px 0 0}
   /* 步驟卡 */
-  #card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));box-sizing:border-box;background:var(--card);border-radius:16px;box-shadow:0 4px 20px #0003;padding:18px 22px;font-size:16px;line-height:1.55;z-index:4}
+  #card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));box-sizing:border-box;background:var(--card);border-radius:16px;box-shadow:0 4px 20px #0003;padding:18px 22px;font-size:18px;line-height:1.55;z-index:4}
   #card h2{margin:0;font-size:24px;color:var(--ink)}
-  #card .sub{margin:4px 0 0;color:var(--muted);font-size:16px}
+  #card .sub{margin:4px 0 0;color:var(--muted);font-size:18px}
   #card .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
   #card .row.end{justify-content:flex-end}
-  #card .status{margin-top:10px;font-weight:600;font-size:17px}
+  #card .status{margin-top:10px;font-weight:600;font-size:18px}
   #card .ok{color:var(--green)} #card .warn{color:var(--amber)} #card .bad{color:var(--red)}
-  #card .howto{margin-top:10px;background:#f4f2ec;border-radius:10px;padding:8px 12px;font-size:15px}
+  #card .howto{margin-top:10px;background:#f4f2ec;border-radius:10px;padding:8px 12px;font-size:17px}
   #card .inp{width:200px;height:44px;box-sizing:border-box;border:2px solid var(--blue);border-radius:10px;padding:0 12px;font:inherit;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;color:#111;outline:none}
-  #card .inp::placeholder{color:#aaa;font-size:16px}
+  #card .inp::placeholder{color:#aaa;font-size:18px}
   #card .inp:focus{box-shadow:0 0 0 3px #1f5fa833}
-  #card .formula{margin-top:12px;background:#eef3fa;border-radius:10px;padding:10px 14px;font-size:20px;font-variant-numeric:tabular-nums}
-  #card .formula small{display:block;font-size:14px;color:var(--muted)}
-  #card .chips span{display:inline-block;background:#f4f2ec;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-size:15px}
-  #card .hint{margin-top:8px;color:#8a5a00;font-size:15px}
+  #card .formula{margin-top:12px;background:#eef3fa;border-radius:10px;padding:10px 14px;font-size:21px;font-variant-numeric:tabular-nums}
+  #card .formula small{display:block;font-size:16px;color:var(--muted)}
+  #card .chips span{display:inline-block;background:#f4f2ec;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-size:17px}
+  #card .hint{margin-top:8px;color:#8a5a00;font-size:17px}
   #card .lvl{display:flex;gap:16px;align-items:center;margin-top:10px}
   #bubHost canvas{width:120px;height:120px;border-radius:12px;display:block}
   .screws{display:flex;gap:10px}
-  .screws .g{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px}
+  .screws .g{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px}
   .screws .g div{display:flex;gap:4px}
   .screws button{font-size:22px!important;padding:4px 14px!important;border-width:2px!important}
   .screws button.hot{animation:pulse 1s infinite;box-shadow:0 0 0 4px #ff8a1c88}
   @keyframes pulse{50%{box-shadow:0 0 0 8px #ff8a1c33}}
   #card svg{width:100%;height:auto;margin-top:8px}
-  #card table.score{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+  #card table.score{width:100%;border-collapse:collapse;margin-top:8px;font-size:17px}
   #card table.score td{padding:4px 6px;border-bottom:1px solid #eee}
-  #card .gloss{margin-top:10px;max-height:28vh;overflow:auto;font-size:15px}
+  #card .gloss{margin-top:10px;max-height:28vh;overflow:auto;font-size:17px}
   #card .gloss div{padding:3px 0;border-bottom:1px dashed #e4e0d6}
   #card .gloss b{display:inline-block;min-width:6.5em;color:var(--blue)}
   /* 下方操作列（操作中）：深色半透明，只放按鈕和一行狀態 */
   #card.bar{width:max-content;max-width:calc(100vw - 32px);background:var(--glass);color:var(--gtx);padding:10px 16px 12px;border-radius:14px;backdrop-filter:blur(4px);bottom:12px}
   #card.bar .row{margin-top:8px}
-  #card.bar .status{margin:0;font-size:16px;text-align:center;min-height:24px}
+  #card.bar .status{margin:0;font-size:18px;text-align:center;min-height:24px}
   #card.bar .ok{color:#7fd48a} #card.bar .warn{color:#ffc45a} #card.bar .bad{color:#ff8a80}
   #card.bar button{background:#ffffff14;border-color:#ffffff38;color:var(--gtx)}
   #card.bar button.pri{background:var(--blue);border-color:#5b93d6}
@@ -94,20 +94,20 @@
   #card.bar .lvl{justify-content:center;margin-top:6px}
   .eg{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
   .eg .col .row{margin-top:6px}
-  .eg .lab{width:2.6em;color:var(--gmu);font-size:14px}
+  .eg .lab{width:2.6em;color:var(--gmu);font-size:16px}
   /* 正中：望遠鏡（瞄準鏡畫面，外圍變暗） */
   #tel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:400px;aspect-ratio:1;z-index:3;pointer-events:none}
   /* 矮而寬的畫面（例如嵌在簡報裡）：任務和按鈕改放左邊一欄，望遠鏡用滿整個高度 */
   body.side #card.bar{left:16px;transform:none;width:380px;max-width:380px;overflow:auto;box-sizing:border-box}
   body.side #card.bar .row.c,body.side #card.bar .lvl{justify-content:flex-start}
   body.side .eg{flex-direction:column;gap:6px}
-  body.side #card.bar .howto{font-size:13px;padding:6px 10px}
+  body.side #card.bar .howto{font-size:15px;padding:6px 10px}
   body.side #quest{width:380px}
   body.side #card.bar{overflow-x:hidden;padding:8px 12px 10px}
   body.side .eg .lvl{gap:8px}
   body.side .eg .lvl canvas{width:70px!important;height:70px!important}
   body.side .screws{gap:6px}
-  body.side .screws button{padding:2px 9px!important;font-size:18px!important}
+  body.side .screws button{padding:2px 9px!important;font-size:19px!important}
   body.side .eg .row span[style*="13px"]{display:none}
   body.side .eg .col .row{margin-top:4px}
   body.side #card.bar button{padding:6px 11px}
@@ -115,32 +115,33 @@
   #compass{position:absolute;left:50%;top:7%;transform:translateX(-50%);width:56%;height:30px;border-radius:6px;background:#0008;overflow:hidden}
   #compass:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;margin-left:-1px}
   #compass:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff5 0 1px,transparent 1px 10%)}
-  #cmpM{position:absolute;top:3px;transform:translateX(-50%);background:#ff8a1c;color:#fff;font-size:13px;line-height:24px;padding:0 7px;border-radius:5px;white-space:nowrap;z-index:1;font-weight:600}
+  #cmpM{position:absolute;top:3px;transform:translateX(-50%);background:#ff8a1c;color:#fff;font-size:15px;line-height:24px;padding:0 7px;border-radius:5px;white-space:nowrap;z-index:1;font-weight:600}
   #scopeTip:empty{display:none}
-  #scopeTip{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);color:#ffffffb0;font-size:13px;white-space:nowrap;background:#0006;border-radius:6px;padding:2px 8px}
+  #scopeTip{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);color:#ffffffb0;font-size:15px;white-space:nowrap;background:#0006;border-radius:6px;padding:2px 8px}
   /* 記錄表 */
-  #book{position:fixed;right:16px;top:60px;background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0002;padding:10px 12px;font-size:14px;z-index:5;max-width:calc(100vw - 32px);box-sizing:border-box}
+  #book{position:fixed;right:16px;top:60px;background:var(--card);border-radius:14px;box-shadow:0 2px 12px #0002;padding:10px 12px;font-size:16px;z-index:5;max-width:calc(100vw - 32px);box-sizing:border-box}
   #book .bh{display:flex;align-items:center;gap:8px;font-weight:600}
-  #book .bh button{padding:2px 10px!important;font-size:13px}
+  #book .bh button{padding:2px 10px!important;font-size:15px}
   #book table{border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
   #book th,#book td{border:1px solid var(--line);padding:3px 8px;text-align:center;min-width:58px}
   #book th{background:#efece4;font-weight:500}
-  #book th small,#book td small{display:block;color:#9a968c;font-size:11px;line-height:1.1}
+  #book th small,#book td small{display:block;color:#9a968c;font-size:13px;line-height:1.1}
   #book td.name{text-align:left;background:#faf9f5}
   #book td.x{background:#ebe8df}
   #book td.ed{cursor:pointer;background:#fff}
   #book td.ed:hover{background:#eef3fa}
   #book td.hl{background:#ffe28a;outline:2px solid #c99a00}
   #book .cap{margin-top:8px;color:var(--blue);font-weight:600}
+  #book .bnote{margin-top:4px;color:#6b6860;font-size:.86em}
   #book{max-height:calc(100vh - 76px);overflow-y:auto}
   #book svg.prof{display:block;width:240px;height:auto;margin-top:4px;background:#f6f1e3;border-radius:6px}
-  #book .pnote{font-size:12px;color:#2f7d32;font-weight:600;margin:2px 0 0;width:240px}
+  #book .pnote{font-size:14px;color:#2f7d32;font-weight:600;margin:2px 0 0;width:240px}
   /* 其他 */
-  #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#2f7d32;color:#fff;border-radius:12px;padding:10px 18px;font-size:16px;box-shadow:0 4px 14px #0003;z-index:6;max-width:calc(100vw - 32px);text-align:center}
+  #toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#2f7d32;color:#fff;border-radius:12px;padding:10px 18px;font-size:18px;box-shadow:0 4px 14px #0003;z-index:6;max-width:calc(100vw - 32px);text-align:center}
   #toast b{color:#fff3b0}
-  #home{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:5;font-size:16px}
-  #help{position:fixed;right:12px;top:60px;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:12px;box-shadow:0 4px 16px #0003;padding:12px 16px;font-size:14px;line-height:1.8;z-index:7}
-  #help kbd{display:inline-block;min-width:1.3em;padding:0 4px;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;background:#f6f6f6;font-family:inherit;font-size:12px;text-align:center}
+  #home{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:5;font-size:18px}
+  #help{position:fixed;right:12px;top:60px;width:min(340px,calc(100vw - 24px));background:#fff;border-radius:12px;box-shadow:0 4px 16px #0003;padding:12px 16px;font-size:16px;line-height:1.8;z-index:7}
+  #help kbd{display:inline-block;min-width:1.3em;padding:0 4px;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;background:#f6f6f6;font-family:inherit;font-size:14px;text-align:center}
   @media (max-width:1600px){#prog{position:static;transform:none}}
   @media (max-width:1300px){#top .tx{display:none}}
   @media (max-width:980px){#prog span:not(.on){display:none}#quest{width:min(260px,calc(100vw - 32px))}}
@@ -188,10 +189,11 @@
 </div>
 
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
 </script>
 <script type="module">
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // ═════════════ 基本場景 ═════════════
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -203,8 +205,16 @@ document.body.appendChild(renderer.domElement);
 const MAXANI = renderer.capabilities.getMaxAnisotropy();
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xbcd4e6);
-scene.fog = new THREE.Fog(0xbcd4e6, 150, 450);
+scene.background = new THREE.Color(0xc9dceb);
+scene.fog = new THREE.Fog(0xc9dceb, 120, 620);       // 遠山（300～400 m）會帶一點霧氣，但看得到輪廓
+// 天空：上深下淺的漸層圓頂（不受霧影響），地平線顏色和霧一致
+{
+  const g = new THREE.SphereGeometry(700, 32, 16), p = g.attributes.position, col = [], top = new THREE.Color(0x7fb0dc), hor = new THREE.Color(0xc9dceb), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const t = Math.max(0, p.getY(i) / 700); c.copy(hor).lerp(top, Math.pow(t, 0.6)); col.push(c.r, c.g, c.b); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const sky = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+  sky.position.set(16, 0, 0); sky.renderOrder = -10; scene.add(sky);
+}
 scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7a50, 1.6));
 const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(40, 80, 30); scene.add(sun);
 
@@ -267,7 +277,19 @@ function genData(official) {
   }
 }
 D = genData(true);
-const groundAt = x => interpG(D.g, x);
+// 地形：沿測線的坡度（D.g）＋測線上的小起伏＋場地外的丘陵
+// 小起伏 ridgeAt 在每根樁（x = 0、16、32）和每個測站（x = 8、24）剛好是 0，所以讀數、儀器高都和試題一樣
+const ridgeAt = x => (x > 0 && x < 32 ? 0.3 * Math.sin(Math.PI * x / 8) : 0);
+// 建築物底下整平（位置和 planEnv 的建築一致）
+const BLD = [['SCHOOL', -24, -58, 0, 30, 10], ['HALL', 72, -54, 0, 21, 15], ['SCHOOL', 48, 74, Math.PI, 30, 10], ['SHED', -26, 24, Math.PI, 6, 4]];
+function rollAt(x, z) {
+  const dz = Math.max(0, Math.abs(z) - 7), dx = Math.max(0, -8 - x, x - 40);
+  let k = THREE.MathUtils.smoothstep(Math.hypot(dx, dz), 0, 16);            // 測量場地（碎石區）附近保持平整
+  if (!k) return 0;
+  for (const b of BLD) k *= THREE.MathUtils.smoothstep(Math.hypot(Math.max(0, Math.abs(x - b[1]) - b[4] / 2), Math.max(0, Math.abs(z - b[2]) - b[5] / 2)), 2, 14);
+  return k * (1.6 * Math.sin(x * 0.045 + 0.8) * Math.cos(z * 0.052) + 0.9 * Math.sin(z * 0.11 + x * 0.025) + 0.5 * Math.cos(x * 0.13 - z * 0.07));
+}
+const groundAt = (x, z = 0) => interpG(D.g, x) + ridgeAt(x) + (z ? rollAt(x, z) : 0);
 function trueRead(si, pi) {
   const s = D.st[si];
   const dist = Math.hypot(PT[pi].x - s.x, PT[pi].z - s.z);
@@ -278,28 +300,130 @@ function trueRead(si, pi) {
 // ═════════════ 地面、道路、樹 ═════════════
 const world = new THREE.Group(); scene.add(world);
 let groundMesh, pathMesh;
+// 等高線：直接畫在地面材質上（依世界座標高度）。碎石場地每 0.1 m 一條、每 0.5 m 加深；草地每 0.5 m 一條、每 2.5 m 加深
+// 實戰模式不畫碎石場地的細等高線（數線就能估出高低差）
+const CONTOUR = {
+  path: { uStep: { value: 0.1 }, uMajor: { value: 5 }, uAlpha: { value: 1 } },
+  grass: { uStep: { value: 0.5 }, uMajor: { value: 5 }, uAlpha: { value: 0.8 } },
+};
+function contourMat(m, U) {
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vWY;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n  vWY = (modelMatrix * vec4(transformed, 1.0)).y;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vWY;\nuniform float uStep, uMajor, uAlpha;')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+  {
+    float h = vWY / uStep, w = fwidth(h);
+    float ln = 1.0 - smoothstep(0.0, 1.2, abs(fract(h - 0.5) - 0.5) / max(w, 1e-4));
+    float hm = h / uMajor, wm = fwidth(hm);
+    float mj = 1.0 - smoothstep(0.0, 1.6, abs(fract(hm - 0.5) - 0.5) / max(wm, 1e-4));
+    float fade = 1.0 - smoothstep(0.35, 0.8, w);          // 太遠、線太密時淡出，避免閃爍
+    diffuseColor.rgb *= 1.0 - uAlpha * fade * max(ln * 0.28, mj * 0.5);
+  }`);
+  };
+  return m;
+}
+// 地面貼圖（程式畫，不另外下載）：草地細碎的深淺、碎石場地的小石子
+const GROUND_TEX = (() => {
+  const mk = (draw, rep) => { const c = document.createElement('canvas'); c.width = c.height = 256; draw(c.getContext('2d'));
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = MAXANI; return t; };
+  const R = Math.random;
+  const grass = mk(x => {
+    x.fillStyle = '#bcd9a2'; x.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 2600; i++) {
+      const px = R() * 256, py = R() * 256, l = 3 + R() * 6, a = -Math.PI / 2 + (R() - 0.5) * 0.9, v = R();
+      x.strokeStyle = v < 0.5 ? `rgba(130,170,100,${0.2 + R() * 0.25})` : `rgba(215,235,190,${0.2 + R() * 0.25})`; x.lineWidth = 1 + R();
+      for (const dx of [0, 256, -256]) for (const dy of [0, 256, -256]) { x.beginPath(); x.moveTo(px + dx, py + dy); x.lineTo(px + dx + Math.cos(a) * l, py + dy + Math.sin(a) * l); x.stroke(); }
+    }
+  }, [1, 1]);                                  // 地面網格的 uv 已經是「每 3 m 一張」
+  const gravel = mk(x => {
+    x.fillStyle = '#ddd0b0'; x.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1100; i++) {
+      const px = R() * 256, py = R() * 256, r = 1.2 + R() * 3.2, g = 175 + R() * 70 | 0;
+      x.fillStyle = `rgb(${g},${g - 8},${g - 25})`;
+      for (const dx of [0, 256, -256]) for (const dy of [0, 256, -256]) { x.beginPath(); x.ellipse(px + dx, py + dy, r, r * (0.6 + R() * 0.3), R() * 3, 0, 7); x.fill(); }
+    }
+  }, [24, 5]);
+  return { grass, gravel };
+})();
+// ═════ Blender 做的場景道具（env.glb：樹、灌木、石頭、校舍、禮堂、倉庫、遠山；原始檔 blender/build_env.py）═════
+// 位置用固定亂數種子排好（每次打開都一樣）；同一種樹用 InstancedMesh 一次畫完，Quest 上比較省
+const ENV = { list: null, groups: [], shadows: null, hills: null };
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function planEnv() {
+  const R = mulberry32(20261217), r = (a, b) => a + R() * (b - a), list = [];
+  // [名稱, x, z, 轉向, 寬, 深]：校舍、禮堂在場地北邊，另一棟校舍在南邊，倉庫在起點附近
+  const bld = BLD;
+  for (const [n, x, z, ry, w, d] of bld) list.push({ n, x, z, ry, s: 1, w, d });
+  const blocked = (x, z, m) => (x > -14 && x < 48 && Math.abs(z) < 11) || bld.some(b => Math.abs(x - b[1]) < b[4] / 2 + m && Math.abs(z - b[2]) < b[5] / 2 + m);
+  const trees = [];
+  const put = (n, x, z, s, minD) => { if (blocked(x, z, 3) || trees.some(t => Math.hypot(t.x - x, t.z - z) < minD)) return false; const o = { n, x, z, ry: r(0, 6.28), s }; trees.push(o); list.push(o); return true; };
+  for (let x = -6; x <= 40; x += r(8, 10)) for (const sg of [-1, 1]) put('BROAD', x + r(-1, 1), sg * r(17, 19), r(0.8, 1.0), 6);   // 場地兩側的行道樹（稀一點，不擋視野）
+  for (let i = 0, n = 0; i < 3000 && n < 120; i++) { const x = r(-110, 150), z = (R() < 0.5 ? -1 : 1) * r(22, 130); if (put(R() < 0.5 ? 'PINE' : 'BROAD', x, z, r(0.75, 1.35), 6)) n++; }
+  for (let i = 0, n = 0; i < 1000 && n < 45; i++) { const x = r(-60, 100), z = (R() < 0.5 ? -1 : 1) * r(11, 70); if (!blocked(x, z, 1)) { list.push({ n: 'BUSH', x, z, ry: r(0, 6.28), s: r(0.7, 1.3) }); n++; } }
+  for (let i = 0, n = 0; i < 500 && n < 25; i++) { const x = r(-40, 80), z = (R() < 0.5 ? -1 : 1) * r(10, 60); if (!blocked(x, z, 1)) { list.push({ n: 'ROCK', x, z, ry: r(0, 6.28), s: r(0.5, 1.4) }); n++; } }
+  return list;
+}
+const SHADOW_SIZE = { PINE: 3.6, BROAD: 4.6, BUSH: 2.2, SCHOOL: 0, HALL: 0, SHED: 0, ROCK: 0 };
+const _m4 = new THREE.Matrix4(), _q4 = new THREE.Quaternion(), _p4 = new V3(), _s4 = new V3(), _e4 = new THREE.Euler();
+function envY(o) {
+  if (o.w) { const a = o.w / 2 + 1, b = o.d / 2 + 1; return Math.min(groundAt(o.x - a, o.z - b), groundAt(o.x + a, o.z - b), groundAt(o.x - a, o.z + b), groundAt(o.x + a, o.z + b)) - 0.2; }   // 房子：以地勢最低的角為準，其他角埋進地裡
+  return groundAt(o.x, o.z) - 0.08;
+}
+function layoutEnv() {                        // 地形會隨題目改變（實戰模式），每次重建地面時重新貼齊
+  if (!ENV.list) return;
+  for (const g of ENV.groups) {
+    g.items.forEach((o, i) => {
+      _m4.compose(_p4.set(o.x, envY(o), o.z), _q4.setFromAxisAngle(UP, o.ry), _s4.setScalar(o.s));
+      for (const im of g.ims) { im.setMatrixAt(i, _m4.clone().multiply(im.userData.local)); }
+    });
+    for (const im of g.ims) { im.instanceMatrix.needsUpdate = true; im.boundingSphere = null; im.computeBoundingSphere(); }
+  }
+  if (ENV.shadows) {
+    const sh = ENV.shadows, it = sh.userData.items;
+    const nrm = new V3(), ZA = new V3(0, 0, 1);
+    it.forEach((o, i) => {                     // 陰影貼著坡面（依地面法線傾斜）
+      const k = SHADOW_SIZE[o.n] * o.s, e = 1, hx = groundAt(o.x + e, o.z) - groundAt(o.x - e, o.z), hz = groundAt(o.x, o.z + e) - groundAt(o.x, o.z - e);
+      nrm.set(-hx / (2 * e), 1, -hz / (2 * e)).normalize();
+      _m4.compose(_p4.set(o.x, groundAt(o.x, o.z) + 0.05, o.z), _q4.setFromUnitVectors(ZA, nrm), _s4.set(k, k, 1)); sh.setMatrixAt(i, _m4);
+    });
+    sh.instanceMatrix.needsUpdate = true; sh.boundingSphere = null; sh.computeBoundingSphere();
+  }
+}
 function buildGround() {
   if (groundMesh) { world.remove(groundMesh, pathMesh); groundMesh.geometry.dispose(); pathMesh.geometry.dispose(); }
-  const geo = new THREE.PlaneGeometry(700, 500, 350, 10); geo.rotateX(-Math.PI / 2); geo.translate(60, 0, 0);
-  const p = geo.attributes.position, col = [];
-  for (let i = 0; i < p.count; i++) {
-    p.setY(i, groundAt(p.getX(i)) - 0.002);
-    const k = 0.82 + Math.random() * 0.18; col.push(0.40 * k, 0.58 * k, 0.27 * k);
+  // 網格：場地附近每 0.75 m 一格，越遠越疏（最多 12 m），總共約 2 萬個點
+  const step = (v, c, f) => Math.min(12, 0.5 + Math.max(0, Math.abs(v - c) - f) * 0.06);
+  const axis = (c, lo, hi, f) => { const a = [c]; for (let v = c; v > lo;) { v = Math.max(lo, v - step(v, c, f)); a.unshift(v); } for (let v = c; v < hi;) { v = Math.min(hi, v + step(v, c, f)); a.push(v); } return a; };
+  const xs = axis(16, -434, 466, 30), zs = axis(0, -450, 450, 10), nx = xs.length, pos = [], uv = [], col = [], idx = [];
+  const lo = new THREE.Color(0x6f9a4c), hi = new THREE.Color(0xc7d98f), c = new THREE.Color(), sunD = new V3(-0.45, 0.75, -0.5).normalize(), n = new V3();
+  for (const z of zs) for (const x of xs) {
+    const y = groundAt(x, z); pos.push(x, y - 0.002, z); uv.push(x / 3, -z / 3);
+    // 地面顏色：低處偏深綠、高處偏淡黃綠（看得出高低）＋地形陰影（坡度放大 3 倍算，起伏一眼就看得出來）
+    const e = 0.6, hx = (groundAt(x + e, z) - groundAt(x - e, z)) / (2 * e) * 3, hz = (groundAt(x, z + e) - groundAt(x, z - e)) / (2 * e) * 3;
+    const sh = 0.72 + 0.4 * Math.max(0, n.set(-hx, 1, -hz).normalize().dot(sunD));
+    c.copy(lo).lerp(hi, THREE.MathUtils.clamp((y + 1.5) / 5, 0, 1)).multiplyScalar(sh * (0.95 + Math.random() * 0.05));
+    col.push(c.r, c.g, c.b);
   }
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
-  groundMesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
-  const pg = new THREE.PlaneGeometry(48, 10, 48, 1); pg.rotateX(-Math.PI / 2); pg.translate(16, 0, 0);   // 碎石場地（測線範圍）
+  for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, d = a + nx, e = d + 1; idx.push(a, d, b, b, d, e); }
+  const geo = new THREE.BufferGeometry(); geo.setIndex(idx);
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  geo.computeVertexNormals();
+  groundMesh = new THREE.Mesh(geo, contourMat(new THREE.MeshLambertMaterial({ vertexColors: true, map: GROUND_TEX.grass }), CONTOUR.grass));
+  const pg = new THREE.PlaneGeometry(48, 10, 192, 1); pg.rotateX(-Math.PI / 2); pg.translate(16, 0, 0);   // 碎石場地（測線範圍）
   const pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) pp.setY(i, groundAt(pp.getX(i)) + 0.004);
   pg.computeVertexNormals();
-  pathMesh = new THREE.Mesh(pg, new THREE.MeshLambertMaterial({ color: 0xb9a57a }));
+  pathMesh = new THREE.Mesh(pg, contourMat(new THREE.MeshLambertMaterial({ color: 0xffffff, map: GROUND_TEX.gravel, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), CONTOUR.path));
   world.add(groundMesh, pathMesh);
-  for (const o of props) o.position.y = groundAt(o.position.x) + o.userData.dy;   // 樹和房子貼著斜坡
+  for (const o of props) o.position.y = groundAt(o.position.x, o.position.z) + o.userData.dy;   // 樹和房子貼著斜坡
+  layoutEnv();
 }
 const props = [];
 buildGround();
 {
   const trunkM = new THREE.MeshLambertMaterial({ color: 0x6b4a2b }), leafM = new THREE.MeshLambertMaterial({ color: 0x3d6b2f });
-  const prop = (m, x, dy, z) => { m.userData.dy = dy; world.add(at(m, x, groundAt(x) + dy, z)); props.push(m); };
+  const prop = (m, x, dy, z) => { m.userData.dy = dy; world.add(at(m, x, groundAt(x, z) + dy, z)); props.push(m); };
   for (let i = 0; i < 40; i++) {
     const x = rnd(-60, 110), z = (Math.random() < 0.5 ? -1 : 1) * rnd(9, 70), h = rnd(4, 9);
     prop(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.22, h * 0.4, 6), trunkM), x, h * 0.2, z);
@@ -309,6 +433,33 @@ buildGround();
   for (const [x, z, w, h] of [[-30, -50, 18, 8], [80, -60, 24, 11], [30, 80, 30, 7]])
     prop(new THREE.Mesh(new THREE.BoxGeometry(w, h, 10), bM), x, h / 2 - 1, z);
 }
+// 載入 env.glb：成功就換掉上面的簡易樹和房子；失敗就維持簡易版
+new GLTFLoader().load('env.glb', gltf => {
+  const R = gltf.scene, mats = new Map();
+  const conv = m => {
+    if (!mats.has(m.name)) mats.set(m.name, new THREE.MeshLambertMaterial({ color: m.color, vertexColors: !!m.vertexColors, side: m.name === 'hills' ? THREE.DoubleSide : THREE.FrontSide }));
+    return mats.get(m.name);
+  };
+  const meshesOf = n => { const o = R.getObjectByName(n), out = []; o.updateMatrixWorld(true); o.traverse(c => { if (c.isMesh) out.push(c); }); return { o, out }; };
+  ENV.list = planEnv();
+  for (const n of ['PINE', 'BROAD', 'BUSH', 'ROCK', 'SCHOOL', 'HALL', 'SHED']) {
+    const items = ENV.list.filter(o => o.n === n); if (!items.length) continue;
+    const { o, out } = meshesOf(n), inv = new THREE.Matrix4().copy(o.matrixWorld).invert();
+    const ims = out.map(m => { const im = new THREE.InstancedMesh(m.geometry, conv(m.material), items.length); im.userData.local = inv.clone().multiply(m.matrixWorld); world.add(im); return im; });
+    ENV.groups.push({ items, ims });
+  }
+  // 樹和灌木底下的柔和陰影（一張圓形漸層貼圖，全部一次畫完）
+  const sc = document.createElement('canvas'); sc.width = sc.height = 64; const sx = sc.getContext('2d'), gr = sx.createRadialGradient(32, 32, 2, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(30,45,20,0.45)'); gr.addColorStop(0.6, 'rgba(30,45,20,0.25)'); gr.addColorStop(1, 'rgba(30,45,20,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 64, 64);
+  const shItems = ENV.list.filter(o => SHADOW_SIZE[o.n] > 0);
+  ENV.shadows = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), shItems.length);
+  ENV.shadows.userData.items = shItems; world.add(ENV.shadows);
+  const h = R.getObjectByName('HILLS'); h.removeFromParent();
+  h.traverse(c => { if (!c.isMesh) return; const g = c.geometry; if (g.getAttribute('color_1')) g.setAttribute('color', g.getAttribute('color_1')); c.material = conv(c.material); });   // 山的顏色存在第二組頂點色
+  h.position.set(16, 0, 0); world.add(h); ENV.hills = h;
+  props.forEach(p => p.visible = false);
+  layoutEnv();
+}, undefined, e => console.warn('env.glb 載入失敗，改用簡易場景', e));
 
 // ═════════════ 文字標籤（3D 浮動） ═════════════
 function labelTex(text, color = '#1f5fa8', bg = '#ffffff') {
@@ -444,6 +595,8 @@ function rod(a, b, r, m) {
 const SCREW_R = 0.055, SCREW_A = [90, 210, 330].map(a => a * DEG);
 const SCREW_COL = [0xd23b3b, 0x2f9e44, 0x1f5fa8], SCREW_CSS = ['#d23b3b', '#2f9e44', '#1f5fa8'], SCREW_NAME = ['紅', '綠', '藍'];
 const screwMeshes = [];
+// 圓盒水準器：放在紅、藍兩顆腳螺旋之間的空隙（和 Blender 模型 level.glb 的位置一致）
+const VIAL = new V3(0.058 * Math.cos(30 * DEG), 0.063, 0.058 * Math.sin(30 * DEG));
 let sightLine;
 {
   tilted.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.012, 24), darkM), 0, 0.006, 0));
@@ -453,10 +606,10 @@ let sightLine;
     s.position.set(SCREW_R * Math.cos(a), 0.026, SCREW_R * Math.sin(a)); s.userData.screw = k; tilted.add(s); screwMeshes.push(s);
   });
   const vial = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 24), new THREE.MeshLambertMaterial({ color: 0xcfe9f2 }));
-  vial.position.set(0, 0.057, 0.035); tilted.add(vial);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.008, 0.0008, 6, 24), darkM); ring.rotation.x = Math.PI / 2; ring.position.set(0, 0.0635, 0.035); tilted.add(ring);
+  vial.position.set(VIAL.x, 0.057, VIAL.z); tilted.add(vial);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.008, 0.0008, 6, 24), darkM); ring.rotation.x = Math.PI / 2; ring.position.set(VIAL.x, 0.0635, VIAL.z); tilted.add(ring);
   const bubble = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-  bubble.scale.y = 0.4; bubble.position.set(0, 0.063, 0.035); tilted.add(bubble); tilted.userData.bubble = bubble;
+  bubble.scale.y = 0.4; bubble.position.copy(VIAL); tilted.add(bubble); tilted.userData.bubble = bubble;
   upper.position.y = 0.17;
   upper.add(new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.09, 0.2), bodyM));
   // 鏡頭（前面）：又大又像喇叭口，紅色環＋亮藍色鏡片
@@ -477,11 +630,11 @@ let sightLine;
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAXANI; return t;
   };
   const decal = (tex, x, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.19, 0.05), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false })); m.position.set(x, 0, 0); m.rotation.y = ry; upper.add(m); practiceOnly.push(m); };
-  decal(sideTex([['後・目鏡', '#4a4740', 'left', 20], ['鏡頭・前 ▶', '#c0281e', 'right', 740]]), 0.0381, Math.PI / 2);
-  decal(sideTex([['◀ 前・鏡頭', '#c0281e', 'left', 20], ['目鏡・後', '#4a4740', 'right', 740]]), -0.0381, -Math.PI / 2);
+  decal(sideTex([['後・目鏡', '#4a4740', 'left', 20], ['鏡頭・前 ▶', '#c0281e', 'right', 740]]), 0.0392, Math.PI / 2);
+  decal(sideTex([['◀ 前・鏡頭', '#c0281e', 'left', 20], ['目鏡・後', '#4a4740', 'right', 740]]), -0.0392, -Math.PI / 2);
   const tri = new THREE.Shape(); tri.moveTo(0, 0.035); tri.lineTo(0.022, -0.01); tri.lineTo(-0.022, -0.01); tri.closePath();
   const topArrow = new THREE.Mesh(new THREE.ShapeGeometry(tri), new THREE.MeshBasicMaterial({ color: 0xd23b3b, side: THREE.DoubleSide }));
-  topArrow.rotation.x = -Math.PI / 2; topArrow.position.set(0, 0.0456, -0.045); upper.add(topArrow); practiceOnly.push(topArrow);
+  topArrow.rotation.x = -Math.PI / 2; topArrow.position.set(0, 0.0472, -0.045); upper.add(topArrow); practiceOnly.push(topArrow);
   const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.02, 16), darkM); knob.rotation.z = Math.PI / 2; knob.position.set(0.048, 0.01, -0.02); upper.add(knob);
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.12, 16), bodyM); neck.position.y = -0.105; upper.add(neck);
   upper.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.012, 0.08), darkM), 0, 0.052, 0.03));
@@ -490,13 +643,15 @@ let sightLine;
   sightLine = new THREE.Line(sg, new THREE.LineDashedMaterial({ color: 0xe03131, dashSize: 0.25, gapSize: 0.15 }));
   sightLine.computeLineDistances(); upper.add(sightLine); practiceOnly.push(sightLine);
 }
+// 程式畫的簡易儀器零件：Blender 模型載入後就藏起來（氣泡、練習用的字和箭頭、視線保留）
+const instPrims = [...tilted.children, ...upper.children].filter(o => o !== upper && o !== tilted.userData.bubble && o !== sightLine && !practiceOnly.includes(o));
 setLayer(inst, UI);
 // 儀器標籤（練習模式）
 // 標籤往不同方向拉開：鏡頭往上、目鏡往左上、對焦往右、氣泡往左下、螺旋往右下、腳架往右更下面
 addLabel('lens', upper, '鏡頭（前面，從這裡看出去）', new V3(0, 0, -0.15), [0, 0.12], '#c0281e');
 addLabel('eye', upper, '目鏡（後面，眼睛靠這裡）', new V3(0, 0, 0.14), [-0.08, 0.06]);
 addLabel('focus', upper, '對焦旋鈕', new V3(0.058, 0.01, -0.02), [0.12, 0.04]);
-addLabel('bubble', tilted, '氣泡：要在小圈圈中間', new V3(0, 0.064, 0.035), [-0.1, -0.07]);
+addLabel('bubble', tilted, '氣泡：要在小圈圈中間', new V3(VIAL.x, 0.064, VIAL.z), [-0.1, -0.07]);
 addLabel('screw', tilted, '腳螺旋（紅綠藍三顆，用來調水平）', new V3(SCREW_R * Math.cos(SCREW_A[2]), 0.03, SCREW_R * Math.sin(SCREW_A[2])), [0.12, -0.1]);
 const legLabel = addLabel('leg', inst, '腳架', new V3(0, 0.7, 0), [0.1, 0.06], '#6b4a2b');
 
@@ -513,8 +668,8 @@ function computeG(screws, out) {
 function updateTilt() {
   computeG(S.screw, G);
   tilted.quaternion.setFromUnitVectors(UP, new V3(-G.x, 1, -G.y).normalize());
-  const b = tilted.userData.bubble, k = 2.6, max = 0.016;
-  b.position.x = THREE.MathUtils.clamp(G.x * k, -max, max); b.position.z = 0.035 + THREE.MathUtils.clamp(G.y * k, -max, max);
+  const b = tilted.userData.bubble, k = 2.6, max = 0.0115, d = G.length() * k, f = d > max ? max / d : 1;   // 氣泡最多跑到玻璃邊緣（圓形範圍）
+  b.position.x = VIAL.x + G.x * k * f; b.position.z = VIAL.z + G.y * k * f;
 }
 function turnScrew(k, dir, mult = 1) { S.sel = k; S.screw[k] = THREE.MathUtils.clamp(S.screw[k] + dir * STEP.screw * mult, -0.01, 0.01); updateTilt(); }
 function turnYaw(d) { S.yaw += d; }
@@ -526,17 +681,55 @@ const ZOOMS = [[1, '32×（考試用）'], [2, '64×'], [4, '128×']];   // 練�
 let telZoom = 1, telBig = false;
 const telCam = new THREE.PerspectiveCamera(FOV_EXAM, 1, 0.3, 800);
 scene.add(telCam);
+// 腳架：有 Blender 模型就用模型（木製雙桿上段＋鋁管下段＋腳尖，下段依地形拉長），沒有就用簡易圓柱
+let legSpec = [], LV = null;
+const LEG_TOP = 0.78, LEG_LO0 = 0.70, LEG_SHOE = 0.06;      // 和 blender/build_level.py 一致
+function buildLegs() {
+  const s = D.st[S.si], hh = s.ih - 0.17;
+  legs.clear();
+  for (const { a, r } of legSpec) {
+    const p0 = new V3(0.07 * Math.cos(a), hh - 0.02, 0.07 * Math.sin(a)), p1 = new V3(r * Math.cos(a), groundAt(s.x + r * Math.cos(a)) - s.gy, r * Math.sin(a));
+    if (!LV) { legs.add(rod(p0, p1, 0.016, legM)); continue; }
+    const d = p1.clone().sub(p0), L = d.length(); d.normalize();
+    const yA = d.clone().negate(), xA = new V3(-Math.sin(a), 0, Math.cos(a)), zA = new V3().crossVectors(xA, yA);
+    const g = new THREE.Group(); g.position.copy(p0); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA, yA, zA));
+    const lo = LV.legL.clone(); lo.position.set(0, -LEG_LO0, 0); lo.scale.set(1, L - LEG_SHOE - LEG_LO0, 1);
+    const sh = LV.legS.clone(); sh.position.set(0, -(L - LEG_SHOE), 0);
+    g.add(LV.legU.clone(), lo, sh); legs.add(g);
+  }
+  if (LV) { const h = LV.head.clone(); h.position.set(0, hh, 0); legs.add(h); }
+  else legs.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24), legM), 0, hh - 0.015, 0));
+  setLayer(legs, UI);
+}
+// 載入 Blender 做的水準儀模型（level.glb，原始檔在 blender/build_level.py）；載入失敗就繼續用程式畫的簡易儀器
+const LVM = { lens: () => new THREE.MeshBasicMaterial({ color: 0x4fa3e0 }) };
+new GLTFLoader().load('level.glb', gltf => {
+  const R = gltf.scene, get = n => R.getObjectByName(n);
+  const lam = new Map();
+  R.traverse(o => {
+    if (!o.isMesh) return;
+    const m = o.material, key = m.name;
+    if (!lam.has(key)) lam.set(key, LVM[key] ? LVM[key]() : new THREE.MeshLambertMaterial({ color: m.color, side: m.side }));
+    o.material = lam.get(key);
+  });
+  const T = get('TILTED'), U = get('UPPER');
+  U.removeFromParent(); U.position.set(0, 0, 0); upper.add(U);
+  T.removeFromParent(); T.position.set(0, 0, 0); tilted.add(T);
+  instPrims.forEach(o => o.visible = false);
+  const screws = [0, 1, 2].map(k => T.getObjectByName('SCREW_' + k));
+  // 點選（滑鼠、VR 手把射線）只檢查清單裡的物件本身，所以登記旋鈕那個 mesh，不是外層的節點
+  screws.forEach((n, k) => { n.traverse(o => o.userData.screw = k); screwMeshes[k] = n.getObjectByName('screw_knob_' + k); });
+  const grab = n => { const o = get(n); o.removeFromParent(); o.position.set(0, 0, 0); return o; };
+  LV = { focus: U.getObjectByName('FOCUS'), screws, head: grab('HEAD'), legU: grab('LEG_U'), legL: grab('LEG_L'), legS: grab('LEG_S') };
+  setLayer(inst, UI);
+  if (legSpec.length) buildLegs();
+}, undefined, e => console.warn('level.glb 載入失敗，改用簡易儀器', e));
 function placeStation(si, fresh = true) {
   S.si = si; const s = D.st[si];
   inst.position.set(s.x, s.gy, s.z);
-  legs.clear();
   const hh = s.ih - 0.17;
-  for (let k = 0; k < 3; k++) {
-    const a = SCREW_A[k] + Math.PI / 3 + rnd(-0.15, 0.15), r = rnd(0.42, 0.55);
-    legs.add(rod(new V3(0.07 * Math.cos(a), hh - 0.02, 0.07 * Math.sin(a)), new V3(r * Math.cos(a), groundAt(s.x + r * Math.cos(a)) - s.gy, r * Math.sin(a)), 0.016, legM));
-  }
-  legs.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.03, 24), legM), 0, hh - 0.015, 0));
-  setLayer(legs, UI);
+  legSpec = [0, 1, 2].map(k => ({ a: SCREW_A[k] + Math.PI / 3 + rnd(-0.15, 0.15), r: rnd(0.42, 0.55) }));
+  buildLegs();
   tilted.position.y = hh;
   { const a = SCREW_A[2] + Math.PI / 3; legLabel.anchor.set(0.2 * Math.cos(a), hh * 0.62, 0.2 * Math.sin(a)); }   // 指到一支腳的中段
   if (fresh) {
@@ -825,13 +1018,13 @@ const readOf = (si, pt) => READS.find(r => r.si === si && r.pt === pt);
 const isRead = k => READS.some(r => r.key === k);
 const COL_NAME = { bs: '後視', fs: '前視' };
 const ROUTES = [
-  { title: '往測 C → TP1 → D', rows: [['C', 'bC', null], ['TP1', 'bT1', 'fT1'], ['D', null, 'fD']], sb: 'sumB1', sf: 'sumF1', h: 'hCD', hName: 'hCD' },
-  { title: '返測 D → TP2 → C', rows: [['D', 'bD', null], ['TP2', 'bT2', 'fT2'], ['C', null, 'fC']], sb: 'sumB2', sf: 'sumF2', h: 'hDC', hName: 'hDC' }];
+  { title: '(1) 往測　C → TP1 → D', rows: [['C', 'bC', null], ['TP1', 'bT1', 'fT1'], ['D', null, 'fD']], sb: 'sumB1', sf: 'sumF1', h: 'hCD', hName: 'hCD' },
+  { title: '(2) 返測　D → TP2 → C', rows: [['D', 'bD', null], ['TP2', 'bT2', 'fT2'], ['C', null, 'fC']], sb: 'sumB2', sf: 'sumF2', h: 'hDC', hName: 'hDC' }];
 const CALC_FULL = ['sumB1', 'sumF1', 'hCD', 'sumB2', 'sumF2', 'hDC', 'W', 'hAvg', 'HD'];
 const CALC_BRIEF = ['hCD', 'hDC', 'W', 'hAvg', 'HD'];
 const SIGNED = k => /^h/.test(k);
 function KEY_NAME(k) {
-  const fix = { sumB1: '往測 Σ後視', sumF1: '往測 Σ前視', hCD: '往測高程差 hCD', sumB2: '返測 Σ後視', sumF2: '返測 Σ前視', hDC: '返測高程差 hDC', W: '閉合差 W', hAvg: '平均高程差 h′CD', HD: 'D 點高程 HD' };
+  const fix = { sumB1: '往測 Σ後視', sumF1: '往測 Σ前視', hCD: '往測高程差 hCD', sumB2: '返測 Σ後視', sumF2: '返測 Σ前視', hDC: '返測高程差 hDC', W: '往返高程差之較差 W', hAvg: '高程差之平均值 h′CD', HD: 'D 點高程平均值 HD' };
   if (fix[k]) return fix[k];
   const r = READS.find(q => q.key === k);
   if (r) return `${D.st[r.si].name} 站 ${NAMES[r.pt]} ${COL_NAME[r.col]}`;
@@ -929,7 +1122,7 @@ function drawBook(p, x0, y0, editable, hl) {
     const bx = x0 + ri * (tw + gap), ty = y0 + 36;
     p.text(R.title, bx, y0 + 16, 24, '#1f5fa8', 'left', '500');
     p.rect(bx, ty, tw, 50, '#e9e6dc', '#cfcabd');
-    [['測點', 0], ['後視', 100], ['前視', 300]].forEach(([h, o], i) => p.text(h, bx + o + cw[i] / 2, ty + 25, 22, '#4a4740', 'center', '500'));
+    [['樁號', 0], ['後視 (m)', 100], ['前視 (m)', 300]].forEach(([h, o], i) => p.text(h, bx + o + cw[i] / 2, ty + 25, 22, '#4a4740', 'center', '500'));
     R.rows.forEach(([nm, b, f], r) => {
       const y = ty + 50 + r * RH;
       p.rect(bx, y, cw[0], RH, '#ffffff', '#d5d1c6', 1); p.text(nm, bx + cw[0] / 2, y + RH / 2, 26, '#2b2a27', 'center', '500');
@@ -937,14 +1130,14 @@ function drawBook(p, x0, y0, editable, hl) {
       cellBox(p, f, bx + 300, y, cw[2], RH, editable, hl);
     });
     const yS = ty + 50 + 3 * RH;
-    p.rect(bx, yS, cw[0], RH, '#f4f2ec', '#d5d1c6', 1); p.text('總和 Σ', bx + cw[0] / 2, yS + RH / 2, 22, '#4a4740', 'center', '500');
+    p.rect(bx, yS, cw[0], RH, '#f4f2ec', '#d5d1c6', 1); p.text('總和', bx + cw[0] / 2, yS + RH / 2, 22, '#4a4740', 'center', '500');
     cellBox(p, R.sb, bx + 100, yS, cw[1], RH, editable, hl); cellBox(p, R.sf, bx + 300, yS, cw[2], RH, editable, hl);
     const yH = yS + RH;
-    p.rect(bx, yH, 300, RH, '#f4f2ec', '#d5d1c6', 1); p.text(`${R.hName} = Σ後視 − Σ前視`, bx + 12, yH + RH / 2, 21, '#4a4740');
+    p.rect(bx, yH, 300, RH, '#f4f2ec', '#d5d1c6', 1); p.text(`高程差 ${R.hName} (m)`, bx + 12, yH + RH / 2, 21, '#4a4740');
     cellBox(p, R.h, bx + 300, yH, cw[2], RH, editable, hl);
   });
   let y = y0 + 36 + 50 + 5 * RH + 18;
-  [['W', '閉合差 W = | hCD + hDC |'], ['hAvg', '平均高程差 h′CD = (hCD − hDC) ÷ 2'], ['HD', `D 點高程 HD = HC + h′CD（HC = ${HC.toFixed(3)}）`]].forEach(([k, t]) => {
+  [['W', '往返高程差之較差的絕對值 W (m)'], ['hAvg', '高程差之平均值 h′CD (m)'], ['HD', 'D 點高程平均值 HD (m)']].forEach(([k, t]) => {
     p.rect(x0, y, 860, RH, '#f4f2ec', '#d5d1c6', 1); p.text(t, x0 + 14, y + RH / 2, 22, '#4a4740');
     cellBox(p, k, x0 + 860, y, 220, RH, editable, hl); y += RH;
   });
@@ -973,7 +1166,7 @@ function drawRec() {
   p.text('直接水準測量記錄表', 20, 24, 26, '#1f5fa8', 'left', '500');
   const y = drawBook(p, 20, 50, null, st.key || null);
   p.text(`已知：HC = ${HC.toFixed(3)} m`, 20, y + 34, 24, '#2b2a27', 'left', '500');
-  p.wrap('往測和返測的高程差應該大小相同、正負相反；兩者相加不等於 0 的部分，就是閉合差 W（觀測誤差）。', 20, y + 80, 1080, 24, '#6b6860');
+  p.wrap('往測和返測的高程差應該大小相同、正負相反；兩者相加不等於 0 的部分，就是往返高程差之較差 W（觀測誤差，也叫閉合差）。', 20, y + 80, 1080, 24, '#6b6860');
   p.update();
 }
 // 外業：工作板（引導／記錄表分頁）＋儀器台；內業：儀器台收起來，換成右邊的「記錄表／剖面圖」板 → 任何時候最多兩塊
@@ -994,7 +1187,7 @@ dia.mesh.geometry.translate(0, -0.491 / 2, 0);   // 右邊「記錄表」板的�
 const DIA_NOTE = k => {
   if (/^(sumB1|sumF1|hCD)$/.test(k)) return '往測：從 C 出發，往上加後視（↑）、往下減前視（↓），一路走到 D。高度的變化就是 hCD。';
   if (/^(sumB2|sumF2|hDC)$/.test(k)) return '返測：從 D 走回 C。理論上 hDC 和 hCD 大小一樣、正負相反。';
-  if (k === 'W') return 'hCD + hDC 應該剛好等於 0；不等於 0 的部分就是誤差，叫閉合差 W。';
+  if (k === 'W') return 'hCD + hDC 應該剛好等於 0；不等於 0 的部分就是誤差，叫往返高程差之較差 W。';
   if (k === 'hAvg') return '往測、返測各量一次，取平均比較準。hDC 的方向相反，所以先變號再平均。';
   if (k === 'HD') return 'C 的高程（30.000 m）加上平均高程差，就是 D 的高程。';
   return '水準儀的視線是水平的（紅色虛線）。後視 = 從點往上量到視線（↑ 加），前視 = 從視線往下量到點（↓ 減）。';
@@ -1162,7 +1355,7 @@ function scoreAll(v, m) {
   const sHD = eHD == null ? 0 : eHD <= 5 ? 35 : eHD <= 10 ? 20 : 0;
   it.push(['D 點高程 HD', 35, sHD, eHD == null ? 'HD 沒有填。' : `你的 HD = ${v.HD.toFixed(3)}，正確值 ${D.HDtrue.toFixed(3)}，差 ${eHD} mm（±5 mm 內 35 分、6～10 mm 20 分、11 mm 以上 0 分）`]);
   const wmm = Math.round(r.W * 1000), dW = wmm <= 7 ? 0 : wmm <= 15 ? -5 : -10;
-  it.push(['閉合差 W', 0, dW, `依你的讀數 W = ${wmm} mm（7 mm 內不扣、8～15 mm 扣 5 分、16 mm 以上扣 10 分）`]);
+  it.push(['往返較差 W', 0, dW, `依你的讀數 W = ${wmm} mm（7 mm 內不扣、8～15 mm 扣 5 分、16 mm 以上扣 10 分）`]);
   const wOk = near(v.W, r.W);
   it.push(['答案紙上的 W', 0, wOk ? 0 : -10, wOk ? '和讀數算出來的一致。' : `依讀數應為 ${r.W.toFixed(3)}，答案紙${isFinite(v.W) ? '寫 ' + v.W.toFixed(3) : '沒有填'}，扣 10 分。`]);
   const total = Math.max(0, sHD + dW + (wOk ? 0 : -10));
@@ -1233,7 +1426,7 @@ function CALC_TEXT(k) {
   if (k === 'sumB2') return ['把返測的「後視」加起來：D 後視（L3）＋ TP2 後視（L4）。', '公式：Σ後視 = D 後視 + TP2 後視'];
   if (k === 'sumF2') return ['把返測的「前視」加起來：TP2 前視（L3）＋ C 前視（L4）。', '公式：Σ前視 = TP2 前視 + C 前視'];
   if (k === 'hDC') return ['返測從 D 走回 C，算法一樣。', 'hDC 應該和 hCD 差不多大、但正負相反。', brief ? '公式：hDC = (D 後視 + TP2 後視) − (TP2 前視 + C 前視)' : '公式：hDC = Σ後視 − Σ前視'];
-  if (k === 'W') return ['如果量得完全沒有誤差，hCD + hDC 應該剛好等於 0。', '不等於 0 的部分就是閉合差 W（取絕對值，單位 m），用來檢查量得準不準：7 mm 以內不扣分。', '公式：W = | hCD + hDC |'];
+  if (k === 'W') return ['如果量得完全沒有誤差，hCD + hDC 應該剛好等於 0。', '不等於 0 的部分就是往返高程差之較差 W（也叫閉合差；取絕對值，單位 m），用來檢查量得準不準：7 mm 以內不扣分。', '公式：W = | hCD + hDC |'];
   if (k === 'hAvg') return ['往測、返測各量一次，取平均比較準。hDC 方向相反，所以要先變號再平均。', '公式：h′CD = (hCD − hDC) ÷ 2', '算到 mm（小數第 3 位），要帶正負號。'];
   if (k === 'HD') return ['最後把平均高程差加到已知的 C 高程上，就是答案。', '公式：HD = HC + h′CD'];
   return [];
@@ -1351,7 +1544,7 @@ function submitPractice() {
     if (st.key === 'W' && v < 0) inpMsg += ' W 取絕對值，是正的。';
     else if (!read) {
       const r = solve(vals);
-      if (r && Math.abs(r[st.key]) > 0.0005 && Math.abs(v + r[st.key]) < 0.0015) inpMsg = '數字對了，但正負號相反。想想：先讀的加起來，減掉後讀的加起來。';
+      if (r && Math.abs(r[st.key]) > 0.0005 && Math.abs(v + r[st.key]) < 0.0015) inpMsg = '數字對了，但正負號相反。想想：先讀的加起來，減掉再讀的加起來。';
       else if (st.key === 'hAvg' && Math.abs(v - (vals.hCD + vals.hDC) / 2) < 0.0015) inpMsg = '回程的高低差方向相反，要先變號（減掉它）再平均。';
     }
     if (gTries >= 2) gShowHint = true;
@@ -1500,6 +1693,7 @@ function startMode(m, pm) {
   if (m === 'practice') { steps = buildSteps(PMODE); goStep(0); }
   const show = m === 'practice';
   practiceOnly.forEach(o => o.visible = show); showRoute(S.si);
+  CONTOUR.path.uAlpha.value = MODE === 'exam' ? 0 : 1;
   ctlWin.g.visible = telPanel.visible = bub.mesh.visible = m !== 'menu';
   fbWin.setCollapsed(false); ctlWin.setCollapsed(false); recWin.setCollapsed(false);
   if (m !== 'practice') ctlTab = 'screw';
@@ -1513,6 +1707,7 @@ const aimRay = new THREE.Raycaster(); const fwd = new V3();
 const yawQ = new THREE.Quaternion(), tiltQ = new THREE.Quaternion();
 function updateInstrument() {
   upper.rotation.y = S.yaw;
+  if (LV) { LV.screws.forEach((n, k) => n.rotation.y = -S.screw[k] * 2000); LV.focus.rotation.x = S.lf * 4; }   // 腳螺旋、對焦鈕跟著轉
   const s = D.st[S.si];
   telCam.position.set(s.x, s.gy + s.ih, s.z);
   yawQ.setFromAxisAngle(UP, S.yaw);
@@ -1707,7 +1902,7 @@ function xrInput(dt) {
         if (mx || my) {
           const yaw = headYaw(), sp = 1.6 * dt;
           const nx = rig.position.x + (-Math.sin(yaw) * -my + Math.cos(yaw) * mx) * sp, nz = rig.position.z + (-Math.cos(yaw) * -my - Math.sin(yaw) * mx) * sp;
-          if (inBounds(nx, nz)) { rig.position.x = nx; rig.position.z = nz; headWorld(hv); rig.position.y = groundAt(hv.x); }
+          if (inBounds(nx, nz)) { rig.position.x = nx; rig.position.z = nz; headWorld(hv); rig.position.y = groundAt(hv.x, hv.z); }
         }
       } else {                                     // 實戰模式不能走動：左搖桿 = 鏡頭微調、對焦
         stickStep('lx', ax, () => turnYaw(-STEP.yawFine), () => turnYaw(STEP.yawFine), dt);
@@ -1748,7 +1943,7 @@ function deskInput(dt) {
   if (f || r) {
     const sp = (keys.shift ? 7 : 2.5) * dt, a = look.yaw + rig.rotation.y;
     const nx = rig.position.x + (-Math.sin(a) * f + Math.cos(a) * r) * sp, nz = rig.position.z + (-Math.cos(a) * f - Math.sin(a) * r) * sp;
-    if (inBounds(nx, nz)) { rig.position.x = nx; rig.position.z = nz; rig.position.y = groundAt(nx); }
+    if (inBounds(nx, nz)) { rig.position.x = nx; rig.position.z = nz; rig.position.y = groundAt(nx, nz); }
   }
 }
 
@@ -1761,7 +1956,7 @@ const inBounds = (x, z) => x > -40 && x < 80 && Math.abs(z) < 40;
 const hv = new V3(), hv2 = new V3(), hd = new V3();
 function headWorld(v) { rig.updateMatrixWorld(true); return v.setFromMatrixPosition(camera.matrixWorld); }
 function headYaw() { rig.updateMatrixWorld(true); camera.getWorldDirection(hd); return Math.atan2(-hd.x, -hd.z); }
-function moveHeadTo(x, z) { headWorld(hv); rig.position.x += x - hv.x; rig.position.z += z - hv.z; rig.position.y = groundAt(x); }
+function moveHeadTo(x, z) { headWorld(hv); rig.position.x += x - hv.x; rig.position.z += z - hv.z; rig.position.y = groundAt(x, z); }
 function snapTurn(dir) {                       // 繞著頭轉，人不會被甩出去
   headWorld(hv); rig.rotation.y += dir * 30 * DEG; headWorld(hv2);
   rig.position.x += hv.x - hv2.x; rig.position.z += hv.z - hv2.z;      // 面板留在原地（要叫回來按 Y／B）
@@ -1771,7 +1966,7 @@ function homePos() { const s = D.st[S.si]; return { x: s.x, z: s.z + 0.6 }; }
 // 走到側面看某個位置（練習模式內業用：從側面看，樁、視線、標籤才不會疊在一起）
 function goView(x, z) {
   if (renderer.xr.isPresenting) { rig.rotation.y -= headYaw(); moveHeadTo(x, z); }
-  else { rig.rotation.y = 0; rig.position.set(x, groundAt(x), z); look.yaw = 0; look.pitch = -0.08; }
+  else { rig.rotation.y = 0; rig.position.set(x, groundAt(x, z), z); look.yaw = 0; look.pitch = -0.08; }
   follow.force = follow.snap = true;
 }
 function returnHome() {
@@ -1779,7 +1974,7 @@ function returnHome() {
   if (renderer.xr.isPresenting) {              // 轉回面向儀器，再把頭放回測站位置
     rig.rotation.y -= headYaw(); moveHeadTo(h.x, h.z);
   } else {
-    rig.rotation.y = 0; rig.position.set(h.x, groundAt(h.x), h.z);
+    rig.rotation.y = 0; rig.position.set(h.x, groundAt(h.x, h.z), h.z);
     look.yaw = 0; look.pitch = -0.3;
   }
   follow.force = follow.snap = true;
@@ -1802,7 +1997,7 @@ function updateTeleportArc() {
   let hit = -1;
   for (let i = 0; i < ARC_N; i++) {
     const t = i * 0.04;
-    if (hit < 0) { p.set(p0.x + v.x * t, p0.y + v.y * t - 4.9 * t * t, p0.z + v.z * t); if (p.y <= groundAt(p.x)) { p.y = groundAt(p.x); hit = i; } }
+    if (hit < 0) { p.set(p0.x + v.x * t, p0.y + v.y * t - 4.9 * t * t, p0.z + v.z * t); if (p.y <= groundAt(p.x, p.z)) { p.y = groundAt(p.x, p.z); hit = i; } }
     pos.setXYZ(i, p.x, p.y, p.z);
   }
   pos.needsUpdate = true;
@@ -1880,19 +2075,19 @@ const PN = ['C', '中途點1', 'D', '中途點2'];
 const stN = si => `第 ${si + 1} 站`;
 const f3 = x => isFinite(x) ? x.toFixed(3) : '?';
 const sg3 = x => isFinite(x) ? fmtV('h', x) : '?';
-const WEB_LABEL = { sumB1: ['去程：先讀的合計', 'Σ後視'], sumF1: ['去程：後讀的合計', 'Σ前視'], hCD: ['去程高低差', 'hCD'], sumB2: ['回程：先讀的合計', 'Σ後視'], sumF2: ['回程：後讀的合計', 'Σ前視'], hDC: ['回程高低差', 'hDC'], W: ['來回誤差', '閉合差 W'], hAvg: ['平均高低差', 'h′CD'], HD: ['D 點的高度', 'HD'] };
+const WEB_LABEL = { sumB1: ['去程：先讀的合計', 'Σ後視'], sumF1: ['去程：再讀的合計', 'Σ前視'], hCD: ['去程高低差', 'hCD'], sumB2: ['回程：先讀的合計', 'Σ後視'], sumF2: ['回程：再讀的合計', 'Σ前視'], hDC: ['回程高低差', 'hDC'], W: ['來回誤差', '往返較差 W'], hAvg: ['平均高低差', 'h′CD'], HD: ['D 點的高度', 'HD'] };
 const CALC_WHY = {
-  sumB1: '把去程兩站「先讀」的數字加起來。', sumF1: '把去程兩站「後讀」的數字加起來。',
-  hCD: '先讀的合計減掉後讀的合計，就是 C 到 D 的高低差。正的代表 D 比較高。',
-  sumB2: '把回程兩站「先讀」的數字加起來。', sumF2: '把回程兩站「後讀」的數字加起來。',
+  sumB1: '把去程兩站「先讀」的數字加起來。', sumF1: '把去程兩站「再讀」的數字加起來。',
+  hCD: '先讀的合計減掉再讀的合計，就是 C 到 D 的高低差。正的代表 D 比較高。',
+  sumB2: '把回程兩站「先讀」的數字加起來。', sumF2: '把回程兩站「再讀」的數字加起來。',
   hDC: '回程用一樣的算法。答案應該和去程差不多大、正負相反。',
   W: '去程加回程應該剛好抵消成 0，沒抵消掉的就是誤差（取正值）。',
   hAvg: '去程、回程取平均比較準。回程方向相反，所以先變號再平均。',
   HD: 'C 的高度加上平均高低差，就是答案。' };
 const TERMS = [
-  ['level', '整平', '把儀器調到水平'], ['bs', '後視', '每一站「先讀」的那把尺'], ['fs', '前視', '每一站「後讀」的那把尺'],
+  ['level', '整平', '把儀器調到水平'], ['bs', '後視', '每一站「先讀」的那把尺'], ['fs', '前視', '每一站「再讀」的那把尺'],
   ['tp', '轉點（TP）', '中途點的正式名稱，考卷寫 TP1、TP2'], ['back', '往測、返測', '去程叫往測，回程叫返測（用來檢查）'],
-  ['hCD', '高程差', '兩點的高低差'], ['W', '閉合差', '去程、回程沒抵消掉的誤差，7 mm 內不扣分'],
+  ['hCD', '高程差', '兩點的高低差'], ['W', '往返較差（閉合差）', '去程、回程沒抵消掉的誤差，7 mm 內不扣分'],
   ['hAvg', '平均高程差', '往測、返測的平均'], ['HD', '高程', '一個點的高度']];
 let seenTerms = new Set(), cardSig = '', bookSig = '', progSig = '', ACTS = {}, nAct = 0, bookPref = { field: false, calc: true }, toastT = 0;
 function webReset() {
@@ -1953,17 +2148,17 @@ const INTRO_SVG = `<svg viewBox="0 0 560 160" role="img" aria-label="路線示�
 <g stroke="#c0281e" stroke-width="2" stroke-dasharray="6 4"><path d="M62 59 L278 59"/><path d="M282 45 L498 45"/></g>
 <g font-size="13" font-family="inherit" fill="#2b2a27" text-anchor="middle"><text x="60" y="152">C（30.000 m）</text><text x="280" y="152">中途點</text><text x="500" y="152">D（高度？）</text>
 <text x="170" y="140" fill="#6b6860">第 1 站</text><text x="390" y="124" fill="#6b6860">第 2 站</text></g>
-<g font-size="12" fill="#1f5fa8"><text x="68" y="54">先讀</text><text x="272" y="54" text-anchor="end">後讀</text><text x="288" y="40">先讀</text><text x="492" y="40" text-anchor="end">後讀</text></g>
+<g font-size="12" fill="#1f5fa8"><text x="68" y="54">先讀</text><text x="272" y="54" text-anchor="end">再讀</text><text x="288" y="40">先讀</text><text x="492" y="40" text-anchor="end">再讀</text></g>
 <text x="280" y="12" font-size="13" text-anchor="middle" fill="#6b6860">去程 C → D 量完，再從 D 走回 C 量一次檢查</text></svg>`;
 function calcParts(k) {
   const v = vals, br = PMODE === 'brief';
   switch (k) {
     case 'sumB1': return ['C 先讀 + 中途點1 先讀', `${f3(v.bC)} + ${f3(v.bT1)}`];
-    case 'sumF1': return ['中途點1 後讀 + D 後讀', `${f3(v.fT1)} + ${f3(v.fD)}`];
-    case 'hCD': return br ? ['(C 先讀 + 中途點1 先讀) − (中途點1 後讀 + D 後讀)', `(${f3(v.bC)} + ${f3(v.bT1)}) − (${f3(v.fT1)} + ${f3(v.fD)})`] : ['先讀的合計 − 後讀的合計', `${f3(v.sumB1)} − ${f3(v.sumF1)}`];
+    case 'sumF1': return ['中途點1 再讀 + D 再讀', `${f3(v.fT1)} + ${f3(v.fD)}`];
+    case 'hCD': return br ? ['(C 先讀 + 中途點1 先讀) − (中途點1 再讀 + D 再讀)', `(${f3(v.bC)} + ${f3(v.bT1)}) − (${f3(v.fT1)} + ${f3(v.fD)})`] : ['先讀的合計 − 再讀的合計', `${f3(v.sumB1)} − ${f3(v.sumF1)}`];
     case 'sumB2': return ['D 先讀 + 中途點2 先讀', `${f3(v.bD)} + ${f3(v.bT2)}`];
-    case 'sumF2': return ['中途點2 後讀 + C 後讀', `${f3(v.fT2)} + ${f3(v.fC)}`];
-    case 'hDC': return br ? ['(D 先讀 + 中途點2 先讀) − (中途點2 後讀 + C 後讀)', `(${f3(v.bD)} + ${f3(v.bT2)}) − (${f3(v.fT2)} + ${f3(v.fC)})`] : ['先讀的合計 − 後讀的合計', `${f3(v.sumB2)} − ${f3(v.sumF2)}`];
+    case 'sumF2': return ['中途點2 再讀 + C 再讀', `${f3(v.fT2)} + ${f3(v.fC)}`];
+    case 'hDC': return br ? ['(D 先讀 + 中途點2 先讀) − (中途點2 再讀 + C 再讀)', `(${f3(v.bD)} + ${f3(v.bT2)}) − (${f3(v.fT2)} + ${f3(v.fC)})`] : ['先讀的合計 − 再讀的合計', `${f3(v.sumB2)} − ${f3(v.sumF2)}`];
     case 'W': return ['| 去程高低差 + 回程高低差 |', `| ${sg3(v.hCD)} + (${sg3(v.hDC)}) |`];
     case 'hAvg': return ['(去程高低差 − 回程高低差) ÷ 2', `(${sg3(v.hCD)} − (${sg3(v.hDC)})) ÷ 2`];
     case 'HD': return ['C 的高度 + 平均高低差', `${HC.toFixed(3)} + (${sg3(v.hAvg)})`];
@@ -2035,7 +2230,7 @@ function questHTML(st) {
 // ── 實戰模式（電腦版）：沒有提示；點記錄表的格子選要填哪一格 ──
 const cellName = k => {
   const r = READS.find(q => q.key === k);
-  if (r) return `${stN(r.si)}・${PN[r.pt]}・${r.col === 'bs' ? '先讀（後視）' : '後讀（前視）'}`;
+  if (r) return `${stN(r.si)}・${PN[r.pt]}・${r.col === 'bs' ? '先讀（後視）' : '再讀（前視）'}`;
   return WEB_LABEL[k] ? `${WEB_LABEL[k][0]}（${WEB_LABEL[k][1]}）` : k;
 };
 function examHTML() {
@@ -2115,13 +2310,14 @@ function bookHTML(open) {
   const head = `<div class="bh">記錄表 <span style="font-weight:400;color:#6b6860">讀數 ${n}/8</span><span style="flex:1"></span>${B('收起' + K('Tab'), toggleBook)}</div>`;
   if (!open) return '';
   const td = k => k ? `<td class="${hl === k ? 'hl' : ''}${ed(k) ? ' ed' : ''}"${ed(k) ? ` data-cell="${k}"` : ''}>${disp[k] ?? ''}</td>` : '<td class="x"></td>';
-  const tbl = (title, rows, sb, sf, h) => `<div><div class="cap">${title}</div>${hOn() ? profSVG(h === 'hDC' ? 1 : 0) : ''}<table><tr><th>點</th><th>先讀<small>後視</small></th><th>後讀<small>前視</small></th></tr>`
+  // 欄位名稱照丙級答案紙（樁號、後視 (m)、前視 (m)、總和、高程差 hCD (m)…），小字是白話說明
+  const tbl = (title, rows, sb, sf, h) => `<div><div class="cap">${title}</div>${hOn() ? profSVG(h === 'hDC' ? 1 : 0) : ''}<table><tr><th>樁號</th><th>後視 (m)<small>先讀</small></th><th>前視 (m)<small>再讀</small></th></tr>`
     + rows.map(([nm, t, b, f]) => `<tr><td class="name">${nm}${t ? `<small>${t}</small>` : ''}</td>${td(b)}${td(f)}</tr>`).join('')
-    + `<tr><td class="name">合計<small>Σ</small></td>${td(sb)}${td(sf)}</tr><tr><td class="name">高低差<small>${h}</small></td><td class="x"></td>${td(h)}</tr></table></div>`;
-  return head + `<div style="display:flex;gap:14px;flex-wrap:wrap">`
-    + tbl('去程 C → D', [['C', '', 'bC', null], ['中途點1', 'TP1', 'bT1', 'fT1'], ['D', '', null, 'fD']], 'sumB1', 'sumF1', 'hCD')
-    + tbl('回程 D → C', [['D', '', 'bD', null], ['中途點2', 'TP2', 'bT2', 'fT2'], ['C', '', null, 'fC']], 'sumB2', 'sumF2', 'hDC') + '</div>'
-    + `<table style="margin-top:8px">${[['W', '來回誤差', '閉合差 W'], ['hAvg', '平均高低差', 'h′CD'], ['HD', 'D 點高度', 'HD（C = 30.000）']].map(([k, a, t]) => `<tr><td class="name" style="min-width:150px">${a}<small>${t}</small></td>${td(k)}</tr>`).join('')}</table>`;
+    + `<tr><td class="name">總和<small>Σ</small></td>${td(sb)}${td(sf)}</tr><tr><td class="name">高程差 ${h} (m)<small>高低差</small></td><td class="x"></td>${td(h)}</tr></table></div>`;
+  return head + `<div class="bnote">高程計算至 0.001 m。假設 C 點樁頂高程 HC = 30.000 m。</div><div style="display:flex;gap:14px;flex-wrap:wrap">`
+    + tbl('(1) 往測　C → D', [['C', '', 'bC', null], ['TP1', '中途點1', 'bT1', 'fT1'], ['D', '', null, 'fD']], 'sumB1', 'sumF1', 'hCD')
+    + tbl('(2) 返測　D → C', [['D', '', 'bD', null], ['TP2', '中途點2', 'bT2', 'fT2'], ['C', '', null, 'fC']], 'sumB2', 'sumF2', 'hDC') + '</div>'
+    + `<div class="cap">(3) 計算</div><table>${[['W', '往返高程差之較差的絕對值 W (m)', '來回誤差'], ['hAvg', '高程差之平均值 h′CD (m)', '平均高低差'], ['HD', 'D 點高程平均值 HD (m)', '答案：D 點的高度']].map(([k, a, t]) => `<tr><td class="name" style="min-width:150px">${a}<small>${t}</small></td>${td(k)}</tr>`).join('')}</table>`;
 }
 const phaseOf = () => { if (MODE === 'exam') return phase === 'field' && view === 'book' ? 'field' : 'calc'; const st = steps[gi]; return st && (st.kind === 'calc' || st.kind === 'done' || st.kind === 'auto' || (st.kind === 'info' && st.table)) ? 'calc' : 'field'; };
 function renderBook() {
@@ -2146,7 +2342,7 @@ function renderTelWeb() {
   renderer.autoClear = false; renderer.clearDepth(); renderer.render(telScene, telOrtho); renderer.autoClear = true;
   renderer.setScissorTest(false); renderer.setViewport(0, 0, innerWidth, innerHeight);
 }
-// 把讀數換成實際高度：C 已知 30.000；視線高 = 點的高度 + 後視（先讀）；下一點的高度 = 視線高 − 前視（後讀）
+// 把讀數換成實際高度：C 已知 30.000；視線高 = 點的高度 + 後視（先讀）；下一點的高度 = 視線高 − 前視（再讀）
 // 回程從去程量出來的 D 出發，一路算回 C；算回來的 C 和 30.000 的差就是閉合差
 function measH() {
   const v = k => (isFinite(vals[k]) ? vals[k] : NaN), HI = [], P = {};
@@ -2170,7 +2366,7 @@ function profSVG(ri) {
     s += `<line x1="${x0}" y1="${sy}" x2="${x1}" y2="${sy}" stroke="#c0281e" stroke-width="1.2" stroke-dasharray="4 3"/>`;
     s += `<path d="M${mx} ${sy + 2} L${mx - 5} ${(Y(tops[j]) + Y(tops[j + 1])) / 2} M${mx} ${sy + 2} L${mx + 5} ${(Y(tops[j]) + Y(tops[j + 1])) / 2}" stroke="#8a857a" stroke-width="1.2"/>`;
     if (isFinite(m.HI[si])) s += `<text x="${mx}" y="${sy - 4}" font-size="10" text-anchor="middle" fill="#c0281e">視線高 ${f3(m.HI[si])}</text>`;
-    // 讀數＝尺上從點到視線的長度：先讀往上加（藍），後讀往下減（紅）
+    // 讀數＝尺上從點到視線的長度：先讀往上加（藍），再讀往下減（紅）
     if (isFinite(vals[bk.key])) s += `<line x1="${x0 + 5}" y1="${Y(tops[j])}" x2="${x0 + 5}" y2="${sy}" stroke="#1f5fa8" stroke-width="1.6"/><text x="${x0 + 8}" y="${(Y(tops[j]) + sy) / 2 + 4}" font-size="10" fill="#1f5fa8">+${f3(vals[bk.key])}</text>`;
     if (isFinite(vals[fk.key])) s += `<line x1="${x1 - 5}" y1="${sy}" x2="${x1 - 5}" y2="${Y(tops[j + 1])}" stroke="#c0281e" stroke-width="1.6"/><text x="${x1 - 8}" y="${(Y(tops[j + 1]) + sy) / 2 + 4}" font-size="10" text-anchor="end" fill="#c0281e">−${f3(vals[fk.key])}</text>`;
   });
@@ -2181,7 +2377,7 @@ function profSVG(ri) {
   });
   let note = '';
   if (ri === 0 && isFinite(m.pt(2))) { const d = m.pt(2) - HC; note = `D 比 C ${d >= 0 ? '高' : '低'} ${Math.abs(d).toFixed(3)} m`; }
-  if (ri === 1 && isFinite(m.pt(0, true))) { const w = Math.round((m.pt(0, true) - HC) * 1000); note = `算回 C = ${f3(m.pt(0, true))}，${w ? `和 30.000 差 ${w > 0 ? '+' : '−'}${Math.abs(w)} mm（閉合差）` : '剛好回到 30.000'}`; }
+  if (ri === 1 && isFinite(m.pt(0, true))) { const w = Math.round((m.pt(0, true) - HC) * 1000); note = `算回 C = ${f3(m.pt(0, true))}，${w ? `和 30.000 差 ${w > 0 ? '+' : '−'}${Math.abs(w)} mm（往返較差 W）` : '剛好回到 30.000'}`; }
   return `<svg class="prof" viewBox="0 0 240 116">${s}</svg><div class="pnote">${note || '&nbsp;'}</div>`;
 }
 // 路線小地圖：側面圖（高度放大 4 倍），標出目前的站、要讀的尺、視線和你的位置
@@ -2199,7 +2395,7 @@ function mapHTML() {
     const t = D.st[k], hy = Y(t.gy + t.ih);
     for (const p of t.pts) { const on = p === act; s += `<line x1="${X(t.x)}" y1="${hy}" x2="${X(PT[p].x)}" y2="${hy}" stroke="#c0281e" stroke-width="${on ? 2.2 : 1.2}" stroke-dasharray="${on ? '' : '4 3'}" opacity="${on ? 1 : .6}"/>`;
       const lx = X(PT[p].x) + (X(t.x) > X(PT[p].x) ? 6 : -6);
-      s += `<text x="${lx}" y="${hy - 4}" font-size="11" text-anchor="${X(t.x) > X(PT[p].x) ? 'start' : 'end'}" fill="#1f5fa8" font-weight="${on ? 700 : 400}">${readOf(k, p).col === 'bs' ? '先讀' : '後讀'}</text>`; }
+      s += `<text x="${lx}" y="${hy - 4}" font-size="11" text-anchor="${X(t.x) > X(PT[p].x) ? 'start' : 'end'}" fill="#1f5fa8" font-weight="${on ? 700 : 400}">${readOf(k, p).col === 'bs' ? '先讀' : '再讀'}</text>`; }
   }
   for (const p of back ? [0, 3, 2] : [0, 1, 2]) {          // 尺
     const x = X(PT[p].x), b = Y(D.tops[p]), on = p === act;
@@ -2225,6 +2421,7 @@ function layoutScope() {
   const W = innerWidth, H = innerHeight, side = $('card').classList.contains('bar') && !$('card').classList.contains('hide') && H < 720 && W >= 900 && W / H >= 1.5;
   document.body.classList.toggle('side', side);
   const c = $('card'), q = $('quest'), t = $('tel'), bk = $('book');
+  bk.style.maxHeight = '';
   // 記錄表打開時佔右上角：望遠鏡和計算卡片都要讓開，不能被它蓋住
   const bookL = !bk.classList.contains('hide') && bk.offsetWidth ? bk.getBoundingClientRect().left - 16 : W, bookB = bookL < W ? bk.getBoundingClientRect().bottom : 0;
   let sz, cx, cy;
@@ -2242,6 +2439,14 @@ function layoutScope() {
       if (r.top < bookB && r.right > bookL) {
         const w = Math.min(640, bookL - 32);
         if (w >= 360) { c.style.left = '16px'; c.style.transform = 'none'; c.style.width = w + 'px'; c.style.maxHeight = (H - 76) + 'px'; c.style.overflow = 'auto'; }
+      }
+    }
+    // 外業操作列：記錄表太高、碰到下方操作列時，操作列往左移到記錄表旁邊；放不下就讓記錄表變矮（可捲動）
+    if (c.classList.contains('bar') && bookL < W) {
+      const r = c.getBoundingClientRect();
+      if (r.top < bookB && r.right > bookL) {
+        if (r.width <= bookL - 16) { c.style.left = Math.max(16, Math.min(W / 2 - r.width / 2, bookL - r.width)) + 'px'; c.style.transform = 'none'; }
+        else bk.style.maxHeight = Math.max(160, r.top - 8 - 60) + 'px';
       }
     }
     const ch = c.offsetHeight;
