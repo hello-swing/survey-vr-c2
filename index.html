@@ -105,9 +105,11 @@
   body.side #quest{width:380px}
   body.side #card.bar{overflow-x:hidden;padding:8px 12px 10px}
   body.side .eg .lvl{gap:8px}
-  body.side .eg .lvl canvas{width:70px!important;height:70px!important}
+  body.side .eg .lvl canvas,body.side #card.bar .lvl canvas{width:88px!important;height:88px!important}
+  body.side #card.bar .lvl{flex-wrap:wrap;gap:8px}
   body.side .screws{gap:6px}
-  body.side .screws button{padding:2px 9px!important;font-size:19px!important}
+  body.side .screws .g{font-size:15px}
+  body.side .screws button{padding:2px 7px!important;font-size:19px!important}
   body.side .eg .row span[style*="13px"]{display:none}
   body.side .eg .col .row{margin-top:4px}
   body.side #card.bar button{padding:6px 11px}
@@ -278,13 +280,13 @@ function genData(official) {
 }
 D = genData(true);
 // 地形：沿測線的坡度（D.g）＋測線上的小起伏＋場地外的丘陵
-// 小起伏 ridgeAt 在每根樁（x = 0、16、32）和每個測站（x = 8、24）剛好是 0，所以讀數、儀器高都和試題一樣
-const ridgeAt = x => (x > 0 && x < 32 ? 0.3 * Math.sin(Math.PI * x / 8) : 0);
+// 測線上不另外加波浪：地勢完全照 D.g（左低右高，和小地圖、讀數一致）
+const ridgeAt = () => 0;
 // 建築物底下整平（位置和 planEnv 的建築一致）
 const BLD = [['SCHOOL', -24, -58, 0, 30, 10], ['HALL', 72, -54, 0, 21, 15], ['SCHOOL', 48, 74, Math.PI, 30, 10], ['SHED', -26, 24, Math.PI, 6, 4]];
 function rollAt(x, z) {
-  const dz = Math.max(0, Math.abs(z) - 7), dx = Math.max(0, -8 - x, x - 40);
-  let k = THREE.MathUtils.smoothstep(Math.hypot(dx, dz), 0, 16);            // 測量場地（碎石區）附近保持平整
+  const dz = Math.max(0, Math.abs(z) - 12), dx = Math.max(0, -14 - x, x - 46);
+  let k = THREE.MathUtils.smoothstep(Math.hypot(dx, dz), 0, 30);            // 測量場地附近只照 D.g 的坡度（左低右高），遠處才有小丘
   if (!k) return 0;
   for (const b of BLD) k *= THREE.MathUtils.smoothstep(Math.hypot(Math.max(0, Math.abs(x - b[1]) - b[4] / 2), Math.max(0, Math.abs(z - b[2]) - b[5] / 2)), 2, 14);
   return k * (1.6 * Math.sin(x * 0.045 + 0.8) * Math.cos(z * 0.052) + 0.9 * Math.sin(z * 0.11 + x * 0.025) + 0.5 * Math.cos(x * 0.13 - z * 0.07));
@@ -412,9 +414,12 @@ function buildGround() {
   geo.computeVertexNormals();
   groundMesh = new THREE.Mesh(geo, contourMat(new THREE.MeshLambertMaterial({ vertexColors: true, map: GROUND_TEX.grass }), CONTOUR.grass));
   const pg = new THREE.PlaneGeometry(48, 10, 192, 1); pg.rotateX(-Math.PI / 2); pg.translate(16, 0, 0);   // 碎石場地（測線範圍）
-  const pp = pg.attributes.position; for (let i = 0; i < pp.count; i++) pp.setY(i, groundAt(pp.getX(i)) + 0.004);
+  // 碎石的顏色也依高度變化：C 那頭（低）偏暗、D 那頭（高）偏亮，一眼看出左低右高
+  const pp = pg.attributes.position, pc = [], gl = Math.min(...D.g.slice(2, 7)), gh = Math.max(...D.g.slice(2, 7));
+  for (let i = 0; i < pp.count; i++) { const y = groundAt(pp.getX(i)); pp.setY(i, y + 0.004); const k = 0.74 + 0.26 * THREE.MathUtils.clamp((y - gl) / Math.max(0.2, gh - gl), 0, 1); pc.push(k, k * 0.98, k * 0.94); }
+  pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3));
   pg.computeVertexNormals();
-  pathMesh = new THREE.Mesh(pg, contourMat(new THREE.MeshLambertMaterial({ color: 0xffffff, map: GROUND_TEX.gravel, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), CONTOUR.path));
+  pathMesh = new THREE.Mesh(pg, contourMat(new THREE.MeshLambertMaterial({ vertexColors: true, color: 0xffffff, map: GROUND_TEX.gravel, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), CONTOUR.path));
   world.add(groundMesh, pathMesh);
   for (const o of props) o.position.y = groundAt(o.position.x, o.position.z) + o.userData.dy;   // 樹和房子貼著斜坡
   layoutEnv();
@@ -836,14 +841,15 @@ bub.mesh.position.set(-0.13, 1.9, -0.45); bub.mesh.rotation.y = 0.12; instUI.add
 function drawBubble() {
   const x = bub.x, R = 128, sc = 100 / (0.6 * DEG);
   x.fillStyle = '#20262c'; x.fillRect(0, 0, 256, 256);
-  x.fillStyle = '#cfe9f2'; x.beginPath(); x.arc(R, R + 10, 104, 0, 7); x.fill();
-  const bx = THREE.MathUtils.clamp(G.x * sc, -88, 88), by = THREE.MathUtils.clamp(G.y * sc, -88, 88);
+  const C = R + 18;                            // 圓心往下移，上方留空間給 40px 的標題（嵌在簡報裡縮小後仍看得到）
+  x.fillStyle = '#cfe9f2'; x.beginPath(); x.arc(R, C, 98, 0, 7); x.fill();
+  const bx = THREE.MathUtils.clamp(G.x * sc, -80, 80), by = THREE.MathUtils.clamp(G.y * sc, -80, 80);
   const ok = G.length() <= LEVEL_OK;
-  x.strokeStyle = ok ? '#2f9e44' : '#222'; x.lineWidth = ok ? 6 : 3; x.beginPath(); x.arc(R, R + 10, LEVEL_OK * sc + 6, 0, 7); x.stroke();
+  x.strokeStyle = ok ? '#2f9e44' : '#222'; x.lineWidth = ok ? 6 : 3; x.beginPath(); x.arc(R, C, LEVEL_OK * sc + 6, 0, 7); x.stroke();
   x.fillStyle = '#ffffff'; x.strokeStyle = '#7fa9b8'; x.lineWidth = 2;
-  x.beginPath(); x.arc(R + bx, R + 10 + by, 18, 0, 7); x.fill(); x.stroke();
-  x.font = `22px ${FONT}`; x.fillStyle = ok ? '#8ce99a' : '#e8e8e8'; x.textAlign = 'center'; x.textBaseline = 'top';
-  x.fillText(ok ? '水平了 ✓' : '氣泡（放大）', R, 2);
+  x.beginPath(); x.arc(R + bx, C + by, 18, 0, 7); x.fill(); x.stroke();
+  x.font = `bold 40px ${FONT}`; x.fillStyle = ok ? '#8ce99a' : '#e8e8e8'; x.textAlign = 'center'; x.textBaseline = 'top';
+  x.fillText(ok ? '水平了 ✓' : '氣泡', R, 0);
   bub.update();
 }
 
