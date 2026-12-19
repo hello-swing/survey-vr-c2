@@ -49,6 +49,18 @@
   #menu .m1 b{color:var(--blue)}
   #menu .m2 b{color:var(--green)}
   #menu .foot{color:var(--muted);font-size:15px;margin:8px 0 0}
+  /* 開場示範影片：寬螢幕和模式按鈕左右並排，窄螢幕上下排 */
+  #menu{overflow:auto;align-items:safe center}
+  #menu .box{width:min(1060px,100%);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}
+  #vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#1d2a36 center/cover}
+  #vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #vid .play{position:absolute;inset:0;width:100%;height:100%;border:0!important;border-radius:12px!important;background:linear-gradient(#0000 45%,#000b)!important;color:#fff!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  #vid .tri{width:72px;height:72px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:30px;padding-left:5px;box-sizing:border-box}
+  #vid .play b{font-size:20px}
+  #menu .vcap{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font-size:15px;color:var(--muted)}
+  #menu .vcap a{color:var(--blue);white-space:nowrap}
+  @media (max-width:820px){#menu{align-items:flex-start}#menu .box{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px}}
+  @media (max-height:620px) and (min-width:821px){#menu{padding:8px 16px}#menu .box{padding:16px 22px}#menu .lead{margin-bottom:10px;font-size:16px}#menu button.mode{padding:8px 14px;margin-bottom:8px}#menu .foot{margin-top:4px}}
   /* 步驟卡 */
   #card{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));box-sizing:border-box;background:var(--card);border-radius:16px;box-shadow:0 4px 20px #0003;padding:18px 22px;font-size:18px;line-height:1.55;z-index:4}
   #card h2{margin:0;font-size:24px;color:var(--ink)}
@@ -162,13 +174,16 @@
     <button id="xr" disabled>檢查 VR…</button>
   </div>
   <div id="menu"><div class="box">
+    <div><div id="vid"></div>
+    <p class="vcap"><span>戴上頭盔後的實際操作錄影</span><a href="https://youtu.be/irptIyFjXcw" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p></div>
+    <div>
     <h1>水準測量入門練習</h1>
     <p class="lead">用水準儀量出 D 點有多高（丙級術科第二部分）</p>
     <button class="mode m1" id="mPractice"><b>簡要練習・約 5 分鐘</b><small>第一次用選這個：親手做一站，重複的部分系統代勞</small></button>
     <button class="mode m2" id="mFull"><b>完整練習・約 20 分鐘</b><small>4 站全部自己做，流程和考試一樣，有提示</small></button>
     <button class="mode" id="mExam"><b>實戰模式</b><small>沒有提示、數字隨機，做完依考試標準計分</small></button>
     <p class="foot">有 VR 頭盔？用頭盔的瀏覽器開這個網址，按右上角「進入 VR」。</p>
-  </div></div>
+  </div></div></div>
   <div id="quest" class="hide"></div>
   <div id="map" class="hide"></div>
   <div id="card" class="hide"></div>
@@ -2471,7 +2486,18 @@ function scopeAvail() {
   if (MODE === 'practice') { const st = steps[gi]; return !!st && (st.kind === 'aim' || st.kind === 'focus' || st.kind === 'read'); }
   return MODE === 'exam' && phase === 'field' && view === 'book';
 }
+// 開場示範影片：按了才載入 YouTube；離開選單或進 VR 就移除播放器，聲音不會留著
+const VIDEO_ID = 'irptIyFjXcw';
+function videoPoster() {
+  $('vid').innerHTML = '<button class="play" aria-label="播放 VR 操作示範影片"><span class="tri">▶</span><b>看 VR 操作示範</b></button>';
+  $('vid').firstChild.onclick = () => {
+    $('vid').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&playsinline=1" title="VR 操作示範影片" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  };
+}
+videoPoster();
+{ const im = new Image(); im.onload = () => { if (im.naturalWidth > 120) $('vid').style.backgroundImage = `url(${im.src})`; }; im.src = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`; }   // 抓不到縮圖時 YouTube 會回 120px 的灰圖，不用它
 function webTick() {
+  if ((renderer.xr.isPresenting || MODE !== 'menu') && $('vid').querySelector('iframe')) videoPoster();
   const on = webOn(), prac = on && MODE === 'practice', st = prac ? steps[gi] : null, exam = on && MODE === 'exam';
   show($('menu'), on && MODE === 'menu');
   show($('card'), !!st || exam);
@@ -2612,7 +2638,7 @@ function vrScopeStick(ax, ay, dt) {
   return !!(vx || vy);
 }
 // 進 VR 時：練習模式預設放大 2 倍（頭盔解析度比螢幕低，原本倍率的刻度太細）
-renderer.xr.addEventListener('sessionstart', () => { if (MODE === 'practice' && telZoom === 1) setZoom(2); vsPeek = false; });
+renderer.xr.addEventListener('sessionstart', () => { videoPoster(); if (MODE === 'practice' && telZoom === 1) setZoom(2); vsPeek = false; });
 
 // ── 左手手把上的路線小地圖（低頭看手就知道現在在哪一站、要讀哪把尺）──
 const vrMap = new Panel(0.26, 0.13, 1040, 520);
